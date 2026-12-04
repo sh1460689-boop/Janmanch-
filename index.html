@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090914">
+<title>JAN MANCH — Connect • Share • Discover</title>
+<style>
+:root{
+  --bg:#080914;--panel:#121326;--panel2:#191b34;--line:#292b49;
+  --text:#f7f7ff;--muted:#a5a7c2;--orange:#ff6a00;--pink:#ff3ea5;
+  --purple:#873dff;--blue:#24c8ff;--green:#35d99a;
+  --grad:linear-gradient(120deg,#ff6a00,#ff3ea5,#873dff,#24c8ff);
+  --radius:20px;--shadow:0 12px 35px #0008;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 15% 0%,#27204b 0,transparent 32%),radial-gradient(circle at 100% 20%,#24113b 0,transparent 28%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.app{max-width:1500px;margin:auto;min-height:100vh}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 20px;background:#090914eF;backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.4px;font-size:20px}
+.logo{width:42px;height:42px;border-radius:14px;background:var(--grad);display:grid;place-items:center;font-size:23px;font-weight:1000;box-shadow:0 0 24px #a13cff88}
+.brand span:last-child{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top-actions{display:flex;align-items:center;gap:8px}
+.icon-btn,.pill-btn{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:10px 13px;border-radius:13px}
+.icon-btn:hover,.pill-btn:hover{border-color:var(--pink)}
+.searchbox{width:min(32vw,360px);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px;color:white;outline:none}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr) 280px;gap:18px;padding:18px}
+.sidebar,.rightbar{position:sticky;top:82px;align-self:start;background:#101124cc;border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.navitem{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:var(--muted);padding:12px;border-radius:13px;text-align:left;margin:3px 0;font-weight:650}
+.navitem:hover,.navitem.active{background:linear-gradient(100deg,#ff6a0025,#873dff2c);color:white}
+.navitem.active{outline:1px solid #873dff66}
+.navicon{width:24px;text-align:center;font-size:18px}
+.side-title{color:var(--muted);font-size:11px;letter-spacing:1.4px;margin:16px 10px 6px}
+.main{min-width:0}
+.hero{position:relative;overflow:hidden;border:1px solid #583e88;border-radius:25px;padding:26px;background:linear-gradient(115deg,#17122f,#27103e 55%,#112e4c);box-shadow:var(--shadow);margin-bottom:18px}
+.hero:before{content:"";position:absolute;width:280px;height:280px;right:-50px;top:-110px;border-radius:50%;background:radial-gradient(circle,#36c8ff66,#9b42ff33 45%,transparent 70%)}
+.hero h1{font-size:clamp(26px,4vw,42px);margin:0 0 8px;position:relative}
+.hero p{color:#d1cde9;max-width:570px;margin:0 0 18px;position:relative}
+.gradient-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn-primary{border:0;color:white;background:var(--grad);padding:11px 18px;border-radius:13px;font-weight:800;box-shadow:0 7px 22px #873dff55}
+.btn-secondary{border:1px solid var(--line);color:white;background:#ffffff0b;padding:10px 15px;border-radius:13px;font-weight:700}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 2px 12px}
+.section-head h2{font-size:19px;margin:0}
+.muted{color:var(--muted)}
+.chips{display:flex;gap:8px;overflow:auto;padding:3px 0 10px}
+.chip{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:8px 14px;border-radius:30px}
+.chip.active{background:var(--grad);color:white;border-color:transparent}
+.card{background:linear-gradient(145deg,#15172d,#101122);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.post{margin-bottom:16px}
+.post-head{display:flex;align-items:center;gap:10px;padding:14px}
+.avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--grad);font-weight:900;flex:none}
+.avatar.small{width:34px;height:34px;font-size:13px}
+.post-name{font-weight:800}
+.post-time{font-size:12px;color:var(--muted)}
+.more{margin-left:auto;background:none;border:0;color:var(--muted);font-size:22px}
+.post-copy{padding:0 14px 12px;color:#e5e5f5}
+.art{min-height:230px;display:grid;place-items:center;text-align:center;padding:25px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 45%,#3c2b79,#12152e 58%,#080914)}
+.art:before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;border:1px solid #ffffff24;box-shadow:0 0 50px #9d45ff77,inset 0 0 45px #24c8ff33}
+.earth{font-size:78px;filter:drop-shadow(0 0 18px #45bfff)}
+.art-title{font-size:clamp(25px,4vw,40px);font-weight:1000;letter-spacing:1px;text-shadow:0 4px 20px #000}
+.art-sub{color:#e8d9ff;font-size:14px}
+.art.food{background:radial-gradient(circle at 50% 50%,#7b3419,#24101a 58%,#080914)}
+.art.live{background:radial-gradient(circle at 50% 50%,#9a351f,#240f26 58%,#080914)}
+.art.tech{background:radial-gradient(circle at 50% 50%,#134c70,#11132d 58%,#080914)}
+.post-actions{display:flex;gap:5px;padding:10px 12px;border-top:1px solid var(--line);flex-wrap:wrap}
+.action{border:0;background:transparent;color:var(--muted);padding:8px 10px;border-radius:10px}
+.action:hover,.action.liked{color:#ff5b9f;background:#ff3ea515}
+.action span{margin-right:5px}
+.comments{padding:0 14px 14px;display:none}
+.comments.show{display:block}
+.comment-input{display:flex;gap:8px;margin-top:10px}
+.comment-input input{flex:1;min-width:0;background:#090a17;border:1px solid var(--line);border-radius:12px;color:white;padding:10px}
+.grid-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.short-card{min-width:0}
+.short-art{aspect-ratio:9/14;display:grid;place-items:center;text-align:center;padding:12px;background:linear-gradient(160deg,#401d70,#141b3b 55%,#c14c68);position:relative}
+.short-art:nth-child(2n){background:linear-gradient(160deg,#174b62,#202047 55%,#8135a6)}
+.short-art .emoji{font-size:52px}
+.short-info{padding:10px;font-size:13px}
+.live-dot{display:inline-flex;align-items:center;gap:6px;background:#ff304d;padding:4px 9px;border-radius:8px;font-size:11px;font-weight:900}
+.live-dot:before{content:"";width:6px;height:6px;background:white;border-radius:50%}
+.profile-cover{height:150px;background:linear-gradient(120deg,#ff6a00,#873dff,#24c8ff);border-radius:18px}
+.profile-row{display:flex;align-items:end;gap:14px;padding:0 18px 15px;margin-top:-30px}
+.profile-row .avatar{width:78px;height:78px;border:4px solid #111326;font-size:25px}
+.statrow{display:flex;gap:22px;flex-wrap:wrap;padding:12px 18px;border-top:1px solid var(--line)}
+.stat strong{display:block;font-size:18px}.stat span{font-size:12px;color:var(--muted)}
+.form-card{padding:18px}
+.field{width:100%;background:#090a17;border:1px solid var(--line);border-radius:12px;color:white;padding:12px;margin:7px 0 12px;outline:none}
+.field:focus{border-color:var(--purple)}
+textarea.field{min-height:100px;resize:vertical}
+.page{display:none}.page.active{display:block}
+.chat-layout{display:grid;grid-template-columns:220px 1fr;min-height:480px}
+.chat-list{border-right:1px solid var(--line);padding:10px}
+.chat-person{display:flex;align-items:center;gap:9px;padding:11px;border-radius:12px;cursor:pointer}
+.chat-person:hover,.chat-person.active{background:#873dff22}
+.chat-window{display:flex;flex-direction:column;min-height:480px;padding:12px}
+.messages{flex:1;display:flex;flex-direction:column;gap:10px;padding:8px;overflow:auto}
+.bubble{max-width:78%;padding:10px 13px;border-radius:15px;background:#222541;align-self:flex-start}
+.bubble.me{background:linear-gradient(120deg,#7138c9,#bd3294);align-self:flex-end}
+.chat-compose{display:flex;gap:8px}
+.chat-compose input{flex:1;min-width:0}
+.ai-panel{background:radial-gradient(circle at 50% 0%,#41318e,#171334 60%,#111225);border:1px solid #5744a4;border-radius:22px;padding:22px;text-align:center}
+.bot{width:110px;height:110px;margin:4px auto 15px;border-radius:35px;background:linear-gradient(145deg,#20d9ff,#7147ff 60%,#ff54b6);display:grid;place-items:center;font-size:58px;box-shadow:0 0 45px #7949ff88}
+.ai-messages{text-align:left;min-height:100px;max-height:260px;overflow:auto;margin:15px 0}
+.ai-bubble{background:#ffffff12;border:1px solid #ffffff15;padding:11px 13px;border-radius:14px;margin:8px 0}
+.bottom-nav{display:none}
+.right-card{padding:14px;margin-bottom:12px}
+.trend{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.friend{display:flex;align-items:center;gap:9px;padding:9px 0}
+.online{width:8px;height:8px;border-radius:50%;background:var(--green);margin-left:auto}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:50;align-items:center;justify-content:center;padding:18px}
+.modal.show{display:flex}
+.modal-box{width:min(520px,100%);max-height:90vh;overflow:auto;background:#121326;border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--shadow)}
+.modal-head{display:flex;justify-content:space-between;align-items:center}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#242541;border:1px solid #514a83;padding:11px 16px;border-radius:12px;z-index:80;display:none}
+.toast.show{display:block}
+.small-note{font-size:12px;color:var(--muted);line-height:1.5}
+.empty{padding:35px;text-align:center;color:var(--muted)}
+footer{text-align:center;padding:25px;color:#777993;font-size:12px}
+@media(max-width:1050px){.layout{grid-template-columns:200px minmax(0,1fr)}.rightbar{display:none}}
+@media(max-width:720px){
+ .topbar{padding:10px 12px}.brand{font-size:17px}.top-actions .searchbox{display:none}
+ .layout{display:block;padding:12px 10px 88px}.sidebar{display:none}.main{width:100%}
+ .hero{padding:20px}.grid-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:30;display:flex;justify-content:space-around;background:#0b0c19f5;backdrop-filter:blur(15px);border-top:1px solid var(--line);padding:7px 4px calc(7px + env(safe-area-inset-bottom))}
+ .bottom-nav button{border:0;background:none;color:var(--muted);font-size:11px;display:grid;gap:3px;justify-items:center;padding:4px}
+ .bottom-nav button.active{color:#ff70ba}.bottom-nav b{font-size:19px}
+ .chat-layout{grid-template-columns:1fr}.chat-list{display:flex;overflow:auto;border-right:0;border-bottom:1px solid var(--line)}.chat-person{min-width:120px}
+ .chat-window{min-height:390px}.profile-row{align-items:center;flex-wrap:wrap}.profile-row .profile-meta{padding-top:25px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <div class="brand"><div class="logo">JM</div><span>JAN MANCH</span></div>
+  <input id="globalSearch" class="searchbox" placeholder="🔎 JAN MANCH में खोजें..." onkeydown="if(event.key==='Enter')searchFromTop()">
+  <div class="top-actions"><button class="icon-btn" onclick="showToast('Notifications का demo अभी चालू है')">🔔</button><button class="icon-btn" onclick="openPage('profile')">👤</button></div>
+</header>
+
+<div class="layout">
+<aside class="sidebar">
+  <button class="navitem active" data-page="home" onclick="openPage('home')"><span class="navicon">⌂</span> Home</button>
+  <button class="navitem" data-page="shorts" onclick="openPage('shorts')"><span class="navicon">▶</span> Shorts</button>
+  <button class="navitem" data-page="search" onclick="openPage('search')"><span class="navicon">⌕</span> Search</button>
+  <button class="navitem" data-page="live" onclick="openPage('live')"><span class="navicon">🔴</span> Live</button>
+  <button class="navitem" data-page="chat" onclick="openPage('chat')"><span class="navicon">▣</span> Friends / Chat</button>
+  <button class="navitem" data-page="zini" onclick="openPage('zini')"><span class="navicon">✦</span> ZINI Genie</button>
+  <div class="side-title">YOUR SPACE</div>
+  <button class="navitem" data-page="profile" onclick="openPage('profile')"><span class="navicon">◉</span> My Channel</button>
+  <button class="navitem" data-page="create" onclick="openPage('create')"><span class="navicon">＋</span> Create / Upload</button>
+  <button class="navitem" onclick="showToast('Library को backend से जोड़ना बाकी है')"><span class="navicon">▤</span> Library</button>
+  <button class="navitem" onclick="showToast('Downloads feature बाद में जोड़ा जाएगा')"><span class="navicon">↓</span> Downloads</button>
+  <button class="navitem" onclick="showToast('Subscriptions feature demo')"><span class="navicon">♧</span> Subscriptions</button>
+  <div class="side-title">ACCOUNT</div>
+  <button class="navitem" onclick="openModal('loginModal')"><span class="navicon">⇥</span> Login / Sign up</button>
+</aside>
+
+<main class="main">
+<section class="page active" id="page-home">
+  <div class="hero">
+    <h1>एक मंच, <span class="gradient-text">सबके लिए!</span></h1>
+    <p>JAN MANCH पर देखो, सीखो, साझा करो और दोस्तों से जुड़ो। तुम्हारा अपना डिजिटल मंच।</p>
+    <button class="btn-primary" onclick="openPage('create')">＋ Create Post</button>
+    <button class="btn-secondary" onclick="openPage('zini')">✦ ZINI से बात करो</button>
+  </div>
+  <div class="chips"><button class="chip active" onclick="setChip(this)">For You</button><button class="chip" onclick="setChip(this)">Following</button><button class="chip" onclick="setChip(this)">Trending</button><button class="chip" onclick="openPage('live')">🔴 Live</button><button class="chip" onclick="openPage('shorts')">Shorts</button></div>
+  <div class="section-head"><h2>तुम्हारे लिए</h2><span class="muted">आज की फ़ीड</span></div>
+  <article class="card post">
+    <div class="post-head"><div class="avatar">JM</div><div><div class="post-name">JAN MANCH Official ✓</div><div class="post-time">2 घंटे पहले · सार्वजनिक</div></div><button class="more" onclick="showToast('More options demo')">⋯</button></div>
+    <div class="post-copy">स्वागत है JAN MANCH परिवार में! ❤️ सोचो · देखो · जुड़ो</div>
+    <div class="art"><div><div class="earth">🌍</div><div class="art-title">JAN MANCH</div><div class="art-sub">Connect • Share • Discover</div></div></div>
+    <div class="post-actions"><button class="action" onclick="like(this)"><span>♡</span> <b>25K</b></button><button class="action" onclick="toggleComments('comments1')">💬 1.2K</button><button class="action" onclick="showToast('Share link अभी demo है')">↗ Share</button><button class="action" onclick="showToast('Post save demo')">▣ Save</button></div>
+    <div class="comments" id="comments1"><b>Comments</b><div class="muted">बहुत अच्छा मंच! ❤️</div><div class="comment-input"><input placeholder="अपना कमेंट लिखें..."><button class="btn-primary" onclick="showToast('Comment demo — backend बाकी है')">Send</button></div></div>
+  </article>
+  <article class="card post">
+    <div class="post-head"><div class="avatar">AV</div><div><div class="post-name">Amit Vikas ✓</div><div class="post-time">5 घंटे पहले · वीडियो</div></div><button class="more">⋯</button></div>
+    <div class="post-copy">आज की खास रेसिपी! घर पर बनाइए स्वादिष्ट खाना 🍲</div>
+    <div class="art food"><div><div class="earth">🍲</div><div class="art-title">स्वाद का सफर</div><div class="art-sub">JAN MANCH Special Recipe</div><button class="btn-primary" onclick="showToast('Demo player: असली वीडियो API बाद में जोड़ेंगे')">▶ वीडियो चलाएँ</button></div></div>
+    <div class="post-actions"><button class="action" onclick="like(this)">♡ <b>8.4K</b></button><button class="action" onclick="toggleComments('comments2')">💬 320</button><button class="action" onclick="showToast('Share demo')">↗ Share</button></div>
+    <div class="comments" id="comments2"><b>Comments</b><div class="comment-input"><input placeholder="कमेंट लिखें..."><button class="btn-primary" onclick="showToast('Comment demo')">Send</button></div></div>
+  </article>
+</section>
+
+<section class="page" id="page-shorts">
+  <div class="section-head"><h2>Shorts</h2><span class="muted">छोटे वीडियो</span></div>
+  <div class="chips"><button class="chip active" onclick="setChip(this)">All</button><button class="chip" onclick="setChip(this)">Comedy</button><button class="chip" onclick="setChip(this)">Music</button><button class="chip" onclick="setChip(this)">Cooking</button><button class="chip" onclick="setChip(this)">Learning</button></div>
+  <div class="grid-cards">
+    <div class="card short-card"><div class="short-art"><div><div class="emoji">🌍</div><b>JAN MANCH</b><p>नया मंच, नई पहचान</p></div></div><div class="short-info"><b>JAN MANCH की शुरुआत ❤️</b><div class="muted">▶ 3.4M views</div></div></div>
+    <div class="card short-card"><div class="short-art"><div><div class="emoji">🍳</div><b>Cooking Time</b><p>झटपट रेसिपी</p></div></div><div class="short-info"><b>5 मिनट में नाश्ता</b><div class="muted">▶ 2.8M views</div></div></div>
+    <div class="card short-card"><div class="short-art"><div><div class="emoji">🏔️</div><b>Travel</b><p>नई जगहें</p></div></div><div class="short-info"><b>पहाड़ों का सफर</b><div class="muted">▶ 1.9M views</div></div></div>
+    <div class="card short-card"><div class="short-art"><div><div class="emoji">🐱</div><b>Pet World</b><p>प्यारी बिल्ली</p></div></div><div class="short-info"><b>आज की क्यूट वीडियो</b><div class="muted">▶ 980K views</div></div></div>
+  </div>
+</section>
+
+<section class="page" id="page-search">
+  <div class="section-head"><h2>Search JAN MANCH</h2></div>
+  <div class="card form-card"><input class="field" id="searchInput" placeholder="यूजर, वीडियो या विषय खोजें..." oninput="doSearch()"><div id="searchResults" class="muted">Trending: Bhojpuri Song · Cooking · Tech News · Travel</div></div>
+  <div class="section-head"><h2>Trending Searches</h2></div>
+  <div class="chips"><button class="chip" onclick="fillSearch('Bhojpuri Song')">🔥 Bhojpuri Song</button><button class="chip" onclick="fillSearch('Cooking')">🍲 Cooking</button><button class="chip" onclick="fillSearch('Tech News')">💻 Tech News</button></div>
+</section>
+
+<section class="page" id="page-live">
+  <div class="section-head"><h2>JAN MANCH LIVE</h2><span class="live-dot">LIVE DEMO</span></div>
+  <div class="card">
+    <div class="art live" style="min-height:310px"><div><div class="earth">📡</div><div class="art-title">JAN MANCH LIVE</div><div class="art-sub">Live Streaming Preview</div><p><span class="live-dot">LIVE</span> <b id="viewerCount">1,248</b> viewers</p><button class="btn-primary" onclick="showToast('Live streaming server जोड़ने के बाद असली प्रसारण चलेगा')">▶ Live देखें</button></div></div>
+    <div class="post-actions"><button class="action" onclick="like(this)">♡ Like</button><button class="action" onclick="showToast('Live chat backend बाकी है')">💬 Live Chat</button><button class="action" onclick="showToast('Share demo')">↗ Share</button></div>
+  </div>
+  <div class="section-head"><h2>Live Creators</h2><button class="btn-primary" onclick="openPage('create')">＋ Go Live</button></div>
+  <div class="card right-card"><div class="friend"><div class="avatar small">JM</div><div><b>JAN MANCH News</b><div class="muted">देश-दुनिया की खबरें</div></div><span class="live-dot">LIVE</span></div></div>
+</section>
+
+<section class="page" id="page-chat">
+  <div class="section-head"><h2>Friends Chat</h2><span class="muted">5 Friends</span></div>
+  <div class="card chat-layout">
+    <div class="chat-list">
+      <div class="chat-person active" onclick="selectFriend(this,'Alex')"><div class="avatar small">A</div><div><b>Alex</b><div class="muted">Online</div></div></div>
+      <div class="chat-person" onclick="selectFriend(this,'Mia')"><div class="avatar small">M</div><div><b>Mia</b><div class="muted">Online</div></div></div>
+      <div class="chat-person" onclick="selectFriend(this,'Jordan')"><div class="avatar small">J</div><div><b>Jordan</b><div class="muted">2 घंटे पहले</div></div></div>
+      <div class="chat-person" onclick="selectFriend(this,'Priya')"><div class="avatar small">P</div><div><b>Priya</b><div class="muted">Online</div></div></div>
+    </div>
+    <div class="chat-window"><b id="chatTitle">Alex के साथ चैट</b><div class="messages" id="messages"><div class="bubble">नमस्ते! JAN MANCH कैसा लग रहा है?</div><div class="bubble me">बहुत अच्छा! 😊</div></div><div class="chat-compose"><input class="field" id="chatInput" placeholder="Message लिखें..." style="margin:0"><button class="btn-primary" onclick="sendChat()">➤</button></div><div class="small-note" style="margin-top:8px">यह केवल UI demo है। असली मैसेजिंग के लिए Firebase/Backend जोड़ना होगा।</div></div>
+  </div>
+  <div class="section-head"><h2>Call Options</h2></div>
+  <div class="card form-card"><button class="btn-secondary" onclick="showToast('Voice call demo — WebRTC + signaling बाकी')">📞 Voice Call</button> <button class="btn-secondary" onclick="showToast('Video call demo — WebRTC + signaling बाकी')">📹 Video Call</button></div>
+</section>
+
+<section class="page" id="page-zini">
+  <div class="ai-panel">
+    <div class="bot">🤖</div><h2>ZINI <span class="gradient-text">Genie</span></h2><p class="muted">तुम्हारा AI सहायक</p>
+    <div class="ai-messages" id="aiMessages"><div class="ai-bubble">नमस्ते! मैं ZINI Genie हूँ। आज मैं तुम्हारी क्या मदद करूँ? ✨</div></div>
+    <div class="chat-compose"><input class="field" id="aiInput" placeholder="ZINI से कुछ पूछो..." style="margin:0"><button class="btn-primary" onclick="sendAI()">➤</button></div>
+    <p class="small-note">अभी यह demo जवाब देता है। Gemini API को सुरक्षित Backend से जोड़ना बाकी है।</p>
+  </div>
+</section>
+
+<section class="page" id="page-profile">
+  <div class="card">
+    <div class="profile-cover"></div>
+    <div class="profile-row"><div class="avatar">JM</div><div class="profile-meta"><h2 style="margin:0">JAN MANCH Creator</h2><div class="muted">@janmanch · आपका चैनल</div></div><button class="btn-secondary" style="margin-left:auto" onclick="showToast('Edit Profile backend बाकी')">Edit Profile</button></div>
+    <div class="statrow"><div class="stat"><strong>1.2M</strong><span>Subscribers (demo)</span></div><div class="stat"><strong>128</strong><span>Videos (demo)</span></div><div class="stat"><strong>45.6M</strong><span>Views (demo)</span></div></div>
+  </div>
+  <div class="section-head"><h2>Channel Videos</h2></div>
+  <div class="card post"><div class="art tech"><div><div class="earth">🎬</div><div class="art-title">JAN MANCH Originals</div><div class="art-sub">तुम्हारी कहानियाँ, तुम्हारा मंच</div></div></div><div class="post-copy">यहाँ तुम्हारे प्रकाशित वीडियो दिखाई देंगे।</div></div>
+</section>
+
+<section class="page" id="page-create">
+  <div class="section-head"><h2>Create / Upload</h2><span class="muted">अपना कंटेंट बनाओ</span></div>
+  <div class="grid-cards">
+    <button class="card form-card" onclick="showToast('Video upload के लिए Wasabi backend जोड़ना बाकी')"><div style="font-size:34px">🎥</div><b>Upload Video</b><p class="muted">Gallery से वीडियो</p></button>
+    <button class="card form-card" onclick="showToast('Shorts upload के लिए Storage जोड़ना बाकी')"><div style="font-size:34px">▶️</div><b>Create Shorts</b><p class="muted">Short video</p></button>
+    <button class="card form-card" onclick="showToast('Live server जोड़ने के बाद Go Live चलेगा')"><div style="font-size:34px">🔴</div><b>Go Live</b><p class="muted">Live stream</p></button>
+    <button class="card form-card" onclick="document.getElementById('postText').focus()"><div style="font-size:34px">✍️</div><b>Create Post</b><p class="muted">Text post</p></button>
+  </div>
+  <div class="section-head"><h2>Text Post बनाओ</h2></div>
+  <div class="card form-card"><label for="postText">क्या साझा करना चाहते हो?</label><textarea class="field" id="postText" placeholder="अपना विचार लिखें..."></textarea><button class="btn-primary" onclick="publishPost()">Publish Post</button><p class="small-note">यह demo post इसी पेज पर जोड़ा जाएगा। स्थायी रूप से सेव करने के लिए Database चाहिए।</p></div>
+  <div id="newPosts"></div>
+</section>
+
+</main>
+
+<aside class="rightbar">
+  <div class="card right-card"><b>🔥 Trending</b><div class="trend"><span>#JANMANCH</span><b>12.5K</b></div><div class="trend"><span>#Bhojpuri</span><b>8.2K</b></div><div class="trend"><span>#Cooking</span><b>6.4K</b></div><div class="trend"><span>#TechNews</span><b>4.1K</b></div></div>
+  <div class="card right-card"><b>🟢 Friends Online</b><div class="friend"><div class="avatar small">A</div>Alex<span class="online"></span></div><div class="friend"><div class="avatar small">M</div>Mia<span class="online"></span></div><div class="friend"><div class="avatar small">P</div>Priya<span class="online"></span></div></div>
+  <div class="card right-card"><b>✦ ZINI Genie</b><p class="muted" style="font-size:13px">तुम्हारा AI सहायक तैयार है।</p><button class="btn-primary" style="width:100%" onclick="openPage('zini')">Chat with ZINI</button></div>
+  <p class="small-note">About · Help · Privacy · Terms<br>© 2026 JAN MANCH</p>
+</aside>
+</div>
+
+<nav class="bottom-nav">
+  <button class="active" data-page="home" onclick="openPage('home')"><b>⌂</b>Home</button>
+  <button data-page="shorts" onclick="openPage('shorts')"><b>▶</b>Shorts</button>
+  <button data-page="create" onclick="openPage('create')"><b>＋</b>Create</button>
+  <button data-page="chat" onclick="openPage('chat')"><b>▣</b>Chat</button>
+  <button data-page="profile" onclick="openPage('profile')"><b>◉</b>Profile</button>
+</nav>
+</div>
+
+<div class="modal" id="loginModal"><div class="modal-box">
+  <div class="modal-head"><h2>JAN MANCH में स्वागत है</h2><button class="icon-btn" onclick="closeModal('loginModal')">✕</button></div>
+  <p class="muted">लॉगिन करने का तरीका चुनें</p>
+  <button class="btn-secondary" style="width:100%;margin:5px 0" onclick="showToast('Google Login के लिए Firebase Auth जोड़ना होगा')">🌐 Continue with Google</button>
+  <button class="btn-secondary" style="width:100%;margin:5px 0" onclick="showToast('Email Login के लिए Firebase Auth जोड़ना होगा')">✉️ Continue with Email</button>
+  <button class="btn-secondary" style="width:100%;margin:5px 0" onclick="showToast('Phone Login के लिए Firebase Auth जोड़ना होगा')">📱 Continue with Phone Number</button>
+  <p class="small-note">यह अभी केवल डिजाइन/डेमो है। असली Login Firebase Authentication से जोड़ा जाएगा।</p>
+</div></div>
+<div class="toast" id="toast"></div>
+<footer>JAN MANCH · Connect · Share · Discover</footer>
+
+<script>
+let currentFriend='Alex';
+function openPage(name){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ const page=document.getElementById('page-'+name); if(page) page.classList.add('active');
+ document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function setChip(btn){btn.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));btn.classList.add('active');}
+function like(btn){btn.classList.toggle('liked');let s=btn.querySelector('span');if(s)s.textContent=btn.classList.contains('liked')?'♥':'♡';else btn.textContent=btn.classList.contains('liked')?'♥ Liked':'♡ Like';}
+function toggleComments(id){document.getElementById(id).classList.toggle('show');}
+function showToast(message){const t=document.getElementById('toast');t.textContent=message;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),2800);}
+function openModal(id){document.getElementById(id).classList.add('show')}
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+function searchFromTop(){const q=document.getElementById('globalSearch').value;openPage('search');document.getElementById('searchInput').value=q;doSearch();}
+function fillSearch(q){document.getElementById('searchInput').value=q;doSearch();}
+function doSearch(){const q=document.getElementById('searchInput').value.trim();document.getElementById('searchResults').innerHTML=q?`<b>“${escapeHTML(q)}”</b> के लिए demo results: <p>🎬 JAN MANCH Video</p><p>👤 Creator Channel</p><p>🔴 Live Stream</p><span class="small-note">असली Search के लिए Database/API जोड़ना होगा।</span>`:'Trending: Bhojpuri Song · Cooking · Tech News · Travel';}
+function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function selectFriend(el,name){document.querySelectorAll('.chat-person').forEach(p=>p.classList.remove('active'));el.classList.add('active');currentFriend=name;document.getElementById('chatTitle').textContent=name+' के साथ चैट';document.getElementById('messages').innerHTML='<div class="bubble">नमस्ते! JAN MANCH पर स्वागत है।</div>';}
+function sendChat(){const input=document.getElementById('chatInput');const value=input.value.trim();if(!value)return;const b=document.createElement('div');b.className='bubble me';b.textContent=value;document.getElementById('messages').appendChild(b);input.value='';document.getElementById('messages').scrollTop=99999;showToast('Demo message — असली chat backend बाकी है');}
+document.getElementById('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendChat()});
+function sendAI(){const input=document.getElementById('aiInput');const value=input.value.trim();if(!value)return;const box=document.getElementById('aiMessages');const user=document.createElement('div');user.className='ai-bubble';user.textContent='आप: '+value;box.appendChild(user);const reply=document.createElement('div');reply.className='ai-bubble';reply.textContent='ZINI Genie: यह अभी demo है। Gemini API को सुरक्षित Backend से जोड़ने पर मैं तुम्हारे सवालों के असली जवाब दे पाऊँगा।';box.appendChild(reply);input.value='';box.scrollTop=box.scrollHeight;}
+document.getElementById('aiInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendAI()});
+function publishPost(){const input=document.getElementById('postText');const value=input.value.trim();if(!value){showToast('पहले कुछ लिखो');return;}const card=document.createElement('div');card.className='card post';card.innerHTML='<div class="post-head"><div class="avatar">JM</div><div><div class="post-name">JAN MANCH Creator</div><div class="post-time">अभी · Demo post</div></div></div><div class="post-copy"></div><div class="post-actions"><button class="action" onclick="like(this)">♡ Like</button><button class="action" onclick="showToast(\\'Comment backend बाकी\\')">💬 Comment</button></div>';card.querySelector('.post-copy').textContent=value;document.getElementById('newPosts').prepend(card);input.value='';showToast('तुम्हारी demo post जुड़ गई!');}
+</script>
+</body>
+</html>
