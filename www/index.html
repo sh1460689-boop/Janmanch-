@@ -1,58 +1,1469 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#090815"><title>JAN MANCH</title>
-<style>
-:root{--bg:#090815;--card:#151326;--card2:#201936;--line:#39304f;--muted:#b9b0ca;--pink:#ff3d9a;--purple:#914cff;--blue:#24baff;--gold:#ffd76a;--grad:linear-gradient(110deg,#ff4a85,#a63dff 55%,#20baff)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}.app{max-width:760px;margin:auto;min-height:100vh;padding-bottom:76px;background:radial-gradient(ellipse at 80% 0%,#29134b66,transparent 38%),#090815}
-.top{height:65px;display:flex;align-items:center;gap:10px;padding:8px 12px;position:sticky;top:0;z-index:20;background:#090815ee;border-bottom:1px solid #302640;backdrop-filter:blur(12px)}.brand{display:flex;align-items:center;gap:8px;min-width:122px}.mark{height:43px;width:43px;border-radius:50% 40% 50% 40%;background:var(--grad);display:grid;place-items:center;font-size:21px;font-weight:950;box-shadow:0 0 22px #9b48ff66}.brandname{font-size:18px;line-height:1.02;font-weight:950;background:var(--grad);background-clip:text;color:transparent}.searchbar{flex:1;min-width:0;border:1px solid #39324f;border-radius:30px;background:#171329;color:#bdb4ce;padding:10px 12px;text-align:left;white-space:nowrap;overflow:hidden}.iconbtn{border:1px solid #51305e;background:#171329;border-radius:15px;padding:9px 11px;font-size:18px}
-main{padding:12px}.page{display:none}.page.on{display:block}.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,760px);height:68px;background:#0d0b1bf5;border-top:1px solid #332945;display:flex;justify-content:space-around;align-items:center;z-index:25;backdrop-filter:blur(12px)}.bottom button{background:none;border:0;color:#aaa3bf;font-size:11px;display:grid;gap:1px;justify-items:center;min-width:54px}.bottom b{font-size:22px;font-weight:500}.bottom button.sel{color:#ff65b7}
-h1,h2,h3,p{margin-top:0}.muted{color:var(--muted)}.tiny{font-size:11px;color:#aaa1b8}.gradient{background:var(--grad);background-clip:text;color:transparent}
-.splash{min-height:calc(100vh - 95px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;background:radial-gradient(circle at 50% 42%,#39205d 0,#111027 43%,#090815 75%)}.earth{font-size:120px;line-height:1.2;filter:drop-shadow(0 0 25px #42aaff)}.biglogo{font-size:40px;font-weight:1000;letter-spacing:1px;background:linear-gradient(90deg,#ffb342,#ff4a9d,#8c55ff,#27caff);background-clip:text;color:transparent;text-shadow:0 0 20px #a04cff55}.tag{letter-spacing:2px;color:#d8cce7;font-size:11px}.glowbtn{border:1px solid #8d58ff;border-radius:30px;background:var(--grad);padding:13px 30px;font-weight:850;box-shadow:0 0 24px #a64dff55;margin-top:25px}
-.langlist{display:grid;gap:7px;width:100%;max-width:430px;margin:18px auto}.lang{display:flex;align-items:center;gap:12px;padding:12px 14px;background:#17142a;border:1px solid #39304f;border-radius:14px;text-align:left}.lang span:last-child{margin-left:auto;color:#a7a0b8}
-.auth{max-width:430px;margin:20px auto;padding:20px;border-radius:24px;background:linear-gradient(145deg,#201637,#111326);border:1px solid #57416d;text-align:center}.authbtn{width:100%;padding:12px;margin:6px 0;border-radius:25px;background:#171329;border:1px solid #a64b9c;text-align:left}.authbtn:first-letter{font-size:17px}
-.hero{border:1px solid #67428d;border-radius:25px;padding:20px;background:radial-gradient(circle at 85% 10%,#3151a566,transparent 48%),linear-gradient(130deg,#28123d,#131a39 80%);box-shadow:0 12px 35px #0005}.hero h1{font-size:clamp(25px,6vw,36px);margin-bottom:9px}.hero p{font-size:15px;line-height:1.55;color:#d6cfe2;margin-bottom:15px}.btn{border:0;border-radius:12px;padding:11px 17px;font-weight:850;background:var(--grad)}.btn.alt{background:#241a3b;border:1px solid #604277;margin-left:6px}
-.chips{display:flex;gap:8px;overflow:auto;padding:15px 0 8px;scrollbar-width:none}.chip{white-space:nowrap;background:#171329;border:1px solid #3b334e;border-radius:24px;padding:9px 15px;color:#c9c1d5}.chip.active{background:var(--grad);color:white;border:0}
-.rowtitle{display:flex;align-items:center;justify-content:space-between;font-size:20px;font-weight:900;margin:18px 0 10px}.post,.box{background:linear-gradient(145deg,#19162d,#111124);border:1px solid #37304a;border-radius:18px;overflow:hidden;margin:12px 0}.posthead{display:flex;align-items:center;gap:10px;padding:12px}.avatar{width:39px;height:39px;flex:none;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-weight:900}.postname{font-weight:850;font-size:14px}.posttext{padding:0 13px 12px;font-size:15px}.thumb{height:220px;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 50% 40%,#315fa8,#20133c 58%,#0c0c1b);position:relative}.thumb .food{font-size:90px;filter:drop-shadow(0 7px 16px #0008)}.thumb .watermark{position:absolute;bottom:10px;left:12px;font-weight:950;text-shadow:0 2px 8px #000}.postactions{display:flex;justify-content:space-around;padding:10px;border-top:1px solid #302941}.postactions button{background:none;border:0;color:#d6cce2;font-size:13px}
-.videoThumb{height:185px;background:linear-gradient(135deg,#15294a,#41204b);display:grid;place-items:center;position:relative}.play{font-size:48px;text-shadow:0 0 20px #000}.duration{position:absolute;right:9px;bottom:8px;background:#000b;border-radius:5px;padding:3px 6px;font-size:11px}.videoTitle{font-weight:850;padding:9px 11px 2px}.videoMeta{font-size:11px;color:#b9b0ca;padding:0 11px 12px}
-.shortframe{height:calc(100vh - 165px);min-height:490px;border-radius:20px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 34%,#3671bf,#54205f 53%,#080817 82%);display:flex;align-items:end;padding:18px}.shortframe:before{content:"🌍";position:absolute;font-size:165px;top:17%;left:50%;transform:translateX(-50%);filter:drop-shadow(0 0 25px #42baff)}.shortcaption{position:relative;z-index:2;text-shadow:0 2px 8px #000}.shortside{position:absolute;right:12px;bottom:100px;display:grid;gap:15px;z-index:3}.shortside button{width:46px;height:46px;border-radius:50%;border:1px solid #ffffff55;background:#171329cc;font-size:20px}
-.searchinput,.field{width:100%;background:#100f20;border:1px solid #514066;border-radius:13px;padding:13px;color:white;margin:7px 0;outline:none}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.category{border:1px solid #3e3553;border-radius:15px;padding:14px;background:linear-gradient(145deg,#221a3a,#12162c);min-height:95px}.category strong{display:block;margin-top:6px}.category .emoji{font-size:27px}
-.livehero{padding:30px 15px;text-align:center;background:radial-gradient(circle,#51254c,#17142c 68%);border:1px solid #653b67;border-radius:20px}.livepill{display:inline-block;background:#ff2e57;padding:4px 9px;border-radius:5px;font-size:11px;font-weight:900}
-.chatlist .chatrow{display:flex;align-items:center;gap:10px;padding:12px;border-bottom:1px solid #302940}.chatrow:last-child{border:0}.chatrow .details{flex:1}.status{font-size:11px;color:#65e9a8}.callbtn{border:1px solid #4d3d68;background:#211936;border-radius:10px;padding:8px}
-.mascot{font-size:80px;filter:drop-shadow(0 0 18px #9d65ff)}.chatbubble{background:#29213e;border-radius:17px;padding:12px 14px;margin:9px 0;max-width:88%;font-size:14px}.chatbubble.mine{margin-left:auto;background:linear-gradient(110deg,#713ec3,#3154a8)}
-.uploadtile{padding:18px 10px;text-align:center;min-height:115px;border:1px solid #5b467e;border-radius:15px;background:linear-gradient(145deg,#211b3d,#10172b)}.uploadtile .emoji{font-size:30px}.uploadtile strong{display:block;font-size:13px;margin-top:8px}
-.profilehero{text-align:center;padding:25px}.wide{width:100%}
-.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);z-index:50;background:#302247;border:1px solid #8d58b5;border-radius:12px;padding:10px 15px;display:none;max-width:90%;font-size:13px}
-@media(min-width:600px){main{padding:18px}.thumb{height:270px}}
-</style></head>
-<body><div class="app">
-<header class="top"><div class="brand"><div class="mark">JM</div><div class="brandname">JAN<br>MANCH</div></div><button class="searchbar" onclick="show('search')">🔎 Search JAN MANCH</button><button class="iconbtn" onclick="toast('Notifications abhi demo hain')">🔔</button><button class="iconbtn" onclick="show('profile')">👤</button></header>
-<main>
-<section class="page" id="welcome"><div class="splash"><div class="earth">🌍</div><div class="biglogo">JAN MANCH</div><div class="tag">CONNECT · SHARE · DISCOVER</div><p class="muted">Mंच पे आओ, अपनी भाषा में</p><button class="glowbtn" onclick="show('language')">Get Started</button></div></section>
-<section class="page" id="language"><div class="splash" style="min-height:calc(100vh - 100px)"><div class="biglogo" style="font-size:30px">JAN MANCH</div><div class="earth" style="font-size:85px">🌍</div><h2>Choose your preferred language</h2><div class="langlist">
-<button class="lang" onclick="show('login')">🇮🇳 Hindi हिन्दी <span>50M+ users · Selected ✓</span></button><button class="lang" onclick="show('login')">🇬🇧 English <span>›</span></button><button class="lang" onclick="show('login')">🟠 Bhojpuri भोजपुरी <span>›</span></button><button class="lang" onclick="show('login')">🟡 Awadhi <span>›</span></button><button class="lang" onclick="show('login')">🇮🇳 Bengali বাংলা <span>›</span></button><button class="lang" onclick="show('login')">🇮🇳 Marathi मराठी <span>›</span></button><button class="lang" onclick="show('login')">🇮🇳 Tamil தமிழ் <span>›</span></button><button class="lang" onclick="show('login')">🇮🇳 Telugu తెలుగు <span>›</span></button><button class="lang" onclick="show('login')">🇮🇳 Gujarati ગુજરાતી <span>›</span></button><button class="lang" onclick="show('login')">🇮🇳 Punjabi ਪੰਜਾਬੀ <span>›</span></button></div></div></section>
-<section class="page" id="login"><div class="splash" style="min-height:calc(100vh - 100px)"><div class="earth">🌍</div><div class="biglogo">JAN MANCH</div><p class="muted">Welcome to JAN MANCH<br>Connect. Share. Discover.</p><div class="auth"><button class="authbtn" onclick="toast('Google sign-in backend connect hone par chalega')">🌐　Continue with Google</button><button class="authbtn" onclick="toast('Email login backend connect hone par chalega')">✉️　Continue with Email</button><button class="authbtn" onclick="toast('Phone login backend connect hone par chalega')">📞　Continue with Phone Number</button><p class="tiny">By continuing you agree to our Terms of Service · Privacy Policy</p><button class="glowbtn" onclick="show('home')">Explore JAN MANCH</button></div></div></section>
-<section class="page on" id="home"><div class="hero"><h1>एक मंच, <span class="gradient">सबके लिए!</span></h1><p>JAN MANCH पर देखो, सीखो, साझा करो और दोस्तों से जुड़ो। तुम्हारा अपना डिजिटल मंच।</p><button class="btn" onclick="show('create')">＋ Create Post</button><button class="btn alt" onclick="show('zini')">✦ ZINI Genie</button></div>
-<div class="chips"><button class="chip active">All</button><button class="chip">Butter Chicken</button><button class="chip">News</button><button class="chip">Gaming</button><button class="chip">Music</button><button class="chip">Learning</button></div>
-<div class="rowtitle">Recommended <span class="tiny">For You</span></div>
-<article class="post"><div class="posthead"><div class="avatar">🍳</div><div><div class="postname">Jan Manch Cooking</div><div class="tiny">@JanManchCooking · 2 hours ago</div></div><span style="margin-left:auto">⋮</span></div><div class="thumb"><div class="food">🍛</div><div class="watermark">JAN MANCH SPECIAL</div></div><div class="videoTitle">19 Crash Course Butter Chicken Recipe</div><div class="videoMeta">Cooking · 2.4M views · 2 days ago</div><div class="postactions"><button onclick="like(this)">♡ Like</button><button onclick="toast('Comments demo hain')">▢ Comment</button><button onclick="toast('Share baad mein connect hoga')">↗ Share</button></div></article>
-<div class="rowtitle">Shorts <span class="tiny" onclick="show('shorts')">See all ›</span></div><div class="grid"><div class="post" onclick="show('shorts')"><div class="videoThumb">🌍<span class="play">▶</span><span class="duration">0:28</span></div><div class="videoTitle">JAN MANCH Shorts</div></div><div class="post" onclick="show('shorts')"><div class="videoThumb">🏔️<span class="play">▶</span><span class="duration">0:45</span></div><div class="videoTitle">Travel Moments</div></div></div>
-<article class="post"><div class="posthead"><div class="avatar">🎓</div><div><div class="postname">Learning Manch</div><div class="tiny">Technology · 1 day ago</div></div></div><div class="thumb"><div class="food">💻</div><div class="watermark">LEARN SOMETHING NEW</div></div><div class="videoTitle">19 Gyan Course — Nayi skills seekhein</div><div class="videoMeta">Education · Demo video</div><div class="postactions"><button onclick="like(this)">♡ Like</button><button onclick="toast('Comments demo hain')">▢ Comment</button><button onclick="toast('Share baad mein connect hoga')">↗ Share</button></div></article></section>
-<section class="page" id="shorts"><div class="rowtitle">JAN MANCH Shorts <span class="tiny">For You</span></div><div class="shortframe"><div class="shortcaption"><b>@JanManchOfficial ✓</b><p>नमस्ते दोस्तों! JAN MANCH पर आपका स्वागत है ❤️</p><div class="tiny">Demo short video · Real videos upload backend ke baad</div></div><div class="shortside"><button onclick="like(this)">♡</button><button onclick="toast('Comments abhi demo hain')">▢</button><button onclick="toast('Share abhi demo hai')">↗</button></div></div></section>
-<section class="page" id="search"><h2>Search JAN MANCH</h2><input class="searchinput" placeholder="🔎 Search videos, creators, topics..."><div class="chips"><button class="chip active">All</button><button class="chip">Live</button><button class="chip">Videos</button><button class="chip">Shorts</button><button class="chip">Creators</button></div><div class="rowtitle">Trending searches</div><div class="grid"><div class="category"><span class="emoji">🔥</span><strong>Trending videos</strong></div><div class="category"><span class="emoji">🎵</span><strong>Music & Shorts</strong></div><div class="category"><span class="emoji">🍲</span><strong>Cooking</strong></div><div class="category"><span class="emoji">💻</span><strong>Technology</strong></div></div><div class="rowtitle">Recommended videos</div><div class="post"><div class="videoThumb">🍛<span class="play">▶</span><span class="duration">25:43</span></div><div class="videoTitle">19 Crash Course Butter Chicken Recipe</div><div class="videoMeta">Jan Manch Cooking · 1.8M views</div></div></section>
-<section class="page" id="live"><div class="rowtitle">JAN MANCH LIVE <span class="livepill">● LIVE</span></div><div class="livehero"><div style="font-size:64px">📡</div><h2>Live Streaming</h2><p class="muted">Go live and connect with your community</p><button class="btn" onclick="toast('Live streaming service abhi connect nahi hai')">＋ Go Live</button></div><div class="rowtitle">Live now</div><div class="box" style="padding:14px"><div class="livepill">LIVE</div><b style="margin-left:8px">JAN MANCH Community</b><p class="tiny">Live streams yahan show hongi jab streaming backend connect hoga.</p></div><div class="rowtitle">Video Call</div><div class="box" style="padding:18px;text-align:center"><div style="font-size:50px">📹</div><b>JAN MANCH LIVE CALL</b><p class="muted">Audio aur video calls ke liye calling service connect karni hogi.</p><button class="btn" onclick="show('chat')">Open Friends Chat</button></div></section>
-<section class="page" id="chat"><div class="rowtitle">Friends Chat <span class="tiny">5 friends</span></div><div class="box chatlist"><div class="chatrow"><div class="avatar">A</div><div class="details"><b>Alex</b><div class="status">● LIVE · Now active</div></div><button class="callbtn" onclick="toast('Chat backend baad mein connect hoga')">▤</button><button class="callbtn" onclick="toast('Video call service baad mein connect hogi')">▣</button><button class="callbtn" onclick="toast('Audio call service baad mein connect hogi')">☎</button></div><div class="chatrow"><div class="avatar">M</div><div class="details"><b>Mia</b><div class="tiny">Online · Other App</div></div><button class="callbtn" onclick="toast('Chat abhi demo hai')">▤</button><button class="callbtn" onclick="toast('Call abhi demo hai')">▣</button></div><div class="chatrow"><div class="avatar">J</div><div class="details"><b>Jordan</b><div class="tiny">Offline · Last seen 2h ago</div></div><button class="callbtn" onclick="toast('Chat abhi demo hai')">▤</button><button class="callbtn" onclick="toast('Call abhi demo hai')">▣</button></div><div class="chatrow"><div class="avatar">P</div><div class="details"><b>Priya</b><div class="status">● LIVE · Now active</div></div><button class="callbtn" onclick="toast('Chat abhi demo hai')">▤</button><button class="callbtn" onclick="toast('Call abhi demo hai')">▣</button></div><div class="chatrow"><div class="avatar">R</div><div class="details"><b>Rohan</b><div class="tiny">Online · Other App</div></div><button class="callbtn" onclick="toast('Chat abhi demo hai')">▤</button><button class="callbtn" onclick="toast('Call abhi demo hai')">▣</button></div></div><div class="box" style="padding:14px"><div class="chatbubble">Hey! Welcome to JAN MANCH 👋</div><div class="chatbubble mine">Hello! 😊</div><input class="field" placeholder="Type a message..."><button class="btn" onclick="toast('Message backend connect hone ke baad send hoga')">Send ➤</button></div></section>
-<section class="page" id="zini"><div class="splash" style="min-height:220px;padding:15px"><div class="mascot">🧞</div><h2 class="gradient">ZINI Genie</h2><p class="muted">Your smart AI assistant</p></div><div class="box" style="padding:15px"><div class="chatbubble">Hi! Main ZINI Genie hoon. Aaj main aapki kya madad kar sakta hoon?</div><div id="ziniReplies"></div><textarea class="field" id="ziniText" rows="3" placeholder="Ask ZINI anything..."></textarea><button class="btn" onclick="askZini()">Send ➤</button><p class="tiny">Gemini AI ko secure backend se connect karna baaki hai.</p></div></section>
-<section class="page" id="create"><h2>Create / Upload</h2><p class="muted">Share something with the world</p><div class="grid"><button class="uploadtile" onclick="toast('Video upload ke liye storage connect karna hoga')"><div class="emoji">⬆️</div><strong>Upload Video</strong><span class="tiny">From gallery</span></button><button class="uploadtile" onclick="toast('Live streaming setup baaki hai')"><div class="emoji">🔴</div><strong>Go Live</strong><span class="tiny">Stream now</span></button><button class="uploadtile" onclick="toast('Shorts upload ke liye storage connect karna hoga')"><div class="emoji">🎬</div><strong>Create Shorts/Reels</strong><span class="tiny">Up to 60s</span></button><button class="uploadtile" onclick="document.getElementById('postbox').focus()"><div class="emoji">＋</div><strong>Create Post</strong><span class="tiny">Photo or text</span></button></div><div class="rowtitle">Chat Options</div><div class="grid"><button class="category" onclick="show('zini')"><span class="emoji">🧞</span><strong>Chat to ZINI</strong><span class="tiny">Talk to ZINI Genie</span></button><button class="category" onclick="show('chat')"><span class="emoji">👥</span><strong>Friends Chat</strong><span class="tiny">Live Chat · Video · Audio Call</span></button></div><div class="box" style="padding:14px;margin-top:14px"><h3>Create Post</h3><textarea class="field" id="postbox" rows="3" placeholder="What's on your mind?"></textarea><button class="btn" onclick="toast('Post publish karne ke liye backend connect karna hoga')">Publish</button></div></section>
-<section class="page" id="profile"><div class="box profilehero"><div class="mark" style="margin:auto;width:70px;height:70px;font-size:28px">JM</div><h2>JAN MANCH Creator</h2><p class="muted">Your channel · Your community</p><button class="btn" onclick="show('login')">Login / Sign Up</button></div><div class="grid"><div class="category">📚<strong>Library</strong></div><div class="category">⬇️<strong>Downloads</strong></div><div class="category">❤️<strong>Liked Videos</strong></div><div class="category">🔔<strong>Subscriptions</strong></div></div></section>
-</main>
-<nav class="bottom"><button class="sel" data-id="home" onclick="show('home')"><b>⌂</b>Home</button><button data-id="shorts" onclick="show('shorts')"><b>▶</b>Shorts</button><button data-id="create" onclick="show('create')"><b>＋</b>Create</button><button data-id="live" onclick="show('live')"><b>▣</b>Live</button><button data-id="chat" onclick="show('chat')"><b>◉</b>Chat</button></nav>
-<div class="toast" id="toast"></div></div>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>JAN MANCH — Full Production UI</title>
+  <style>
+    :root {
+      --bg-void: #05060b;
+      --bg-dark: #0b0d17;
+      --card-dark: #131626;
+      --neon-cyan: #00f5d4;
+      --neon-blue: #3a86ff;
+      --neon-pink: #ff2a85;
+      --neon-purple: #9d4edd;
+      --gold: #ffd166;
+      --text-white: #f8fafc;
+      --text-gray: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: #020307;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      color: var(--text-white);
+    }
+
+    /* Mobile App Shell */
+    .app-shell {
+      width: 100%;
+      max-width: 414px;
+      height: 100vh;
+      max-height: 880px;
+      background: var(--bg-void);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.9);
+    }
+
+    @media (min-width: 450px) {
+      .app-shell {
+        height: 850px;
+        border-radius: 38px;
+        border: 4px solid #1e243b;
+      }
+    }
+
+    /* Status Bar */
+    .status-bar {
+      height: 30px;
+      padding: 6px 18px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      z-index: 60;
+      flex-shrink: 0;
+    }
+
+    .status-bar.light { background: #ffffff; color: #0f172a; }
+    .status-bar.dark { background: transparent; color: #ffffff; }
+
+    /* Screen Container */
+    .screen {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      overflow-y: auto;
+      overflow-x: hidden;
+      position: relative;
+      scrollbar-width: none;
+    }
+    .screen::-webkit-scrollbar { display: none; }
+
+    .screen.active {
+      display: flex;
+      animation: screenFade 0.22s ease-out;
+    }
+
+    @keyframes screenFade {
+      from { opacity: 0; transform: scale(0.99); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* 3D Earth Globe with Cosmic Sparkles */
+    .globe-wrap {
+      position: relative;
+      width: 164px;
+      height: 164px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .globe-aura {
+      position: absolute;
+      inset: -14px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 183, 3, 0.55) 0%, rgba(157, 78, 221, 0.35) 55%, transparent 75%);
+      filter: blur(8px);
+      animation: pulseAura 4s infinite alternate;
+    }
+
+    .earth-sphere {
+      width: 146px;
+      height: 146px;
+      border-radius: 50%;
+      position: relative;
+      background:
+        radial-gradient(circle at 28% 25%, rgba(255,255,255,0.5) 0%, transparent 40%),
+        radial-gradient(circle at 75% 80%, #031530 15%, transparent 65%),
+        conic-gradient(from 25deg, #1565c0, #2e7d32, #0d47a1, #43a047, #d4a359, #1976d2, #2e7d32);
+      box-shadow:
+        inset -20px -20px 32px rgba(0, 0, 0, 0.8),
+        0 0 28px rgba(255, 170, 0, 0.65);
+      overflow: hidden;
+    }
+
+    .earth-sphere::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: repeating-radial-gradient(circle at 40% 35%, rgba(255,255,255,0.18) 0 4px, transparent 4px 16px);
+      mix-blend-mode: screen;
+    }
+
+    .earth-mini {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: conic-gradient(from 30deg, #1565c0, #2e7d32, #0d47a1, #43a047, #1976d2);
+      box-shadow: 0 0 10px rgba(255, 170, 0, 0.7), inset -4px -4px 8px rgba(0,0,0,0.6);
+      flex-shrink: 0;
+    }
+
+    @keyframes pulseAura {
+      0% { transform: scale(0.96); opacity: 0.8; }
+      100% { transform: scale(1.06); opacity: 1; }
+    }
+
+    /* Typography Styles */
+    .title-gold {
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-align: center;
+      background: linear-gradient(180deg, #fff8d6 0%, #f6bd60 48%, #d97706 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 14px rgba(245, 158, 11, 0.45));
+    }
+
+    .title-3d-rainbow {
+      font-size: 38px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-align: center;
+      background: linear-gradient(90deg, #ff3b30 0%, #ffcc00 22%, #34c759 45%, #00c7be 65%, #af52de 82%, #ff2d55 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 3px 0 #9a6700) drop-shadow(0 6px 14px rgba(255, 193, 7, 0.4));
+    }
+
+    /* =========================================
+       1. SPLASH SCREEN (1000000152.jpg)
+       ========================================= */
+    #screen-splash {
+      background:
+        linear-gradient(135deg, transparent 60%, rgba(58, 134, 255, 0.16) 75%, rgba(255, 0, 110, 0.22) 90%),
+        radial-gradient(circle at 50% 28%, #241247 0%, #06070d 68%);
+      justify-content: space-between;
+      padding: 14px 24px 36px;
+      text-align: center;
+    }
+
+    .skip-pill {
+      align-self: flex-end;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #e9d5ff;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-get-started {
+      width: 100%;
+      padding: 17px;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.75);
+      background: linear-gradient(90deg, #2ec4b6 0%, #3a86ff 48%, #f72585 100%);
+      color: #ffffff;
+      font-size: 19px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 0 28px rgba(247, 37, 133, 0.55), 0 0 28px rgba(46, 196, 182, 0.4);
+    }
+
+    /* =========================================
+       2. LANGUAGE SCREEN (1000000150.jpg)
+       ========================================= */
+    #screen-language {
+      background: radial-gradient(circle at 50% 10%, #241046 0%, #070811 72%);
+      padding: 10px 18px 18px;
+    }
+
+    .lang-scroll {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin: 12px 0;
+      padding-right: 2px;
+    }
+
+    .lang-row {
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 13px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+
+    .lang-row.selected {
+      background: rgba(0, 245, 212, 0.1);
+      border: 1.5px solid #00f5d4;
+      box-shadow: 0 0 15px rgba(0, 245, 212, 0.25);
+    }
+
+    .flag-in {
+      width: 32px;
+      height: 22px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #ff9933 33%, #ffffff 33%, #ffffff 66%, #138808 66%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      color: #000080;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .flag-uk {
+      width: 32px;
+      height: 22px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, #012169 40%, #c8102e 50%, #012169 60%);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .btn-cyan-full {
+      width: 100%;
+      padding: 15px;
+      border-radius: 14px;
+      border: none;
+      background: #1de9b6;
+      color: #04241e;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* =========================================
+       3. WELCOME / AUTH SCREEN (1000000149.jpg)
+       ========================================= */
+    #screen-login {
+      background: #05060b;
+      padding: 16px 20px 26px;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .hero-glass-box {
+      background: radial-gradient(circle at top, #361963 0%, #150c29 75%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 32px;
+      padding: 24px 16px 20px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+    }
+
+    .auth-pill {
+      width: 100%;
+      padding: 15px 20px;
+      border-radius: 999px;
+      background: #121524;
+      border: 1.5px solid #5e60ce;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      box-shadow: 0 0 14px rgba(157, 78, 221, 0.25);
+    }
+
+    /* =========================================
+       4. LIGHT YOUTUBE-STYLE SCREENS
+       ========================================= */
+    .light-ui {
+      background: #ffffff;
+      color: #0f172a;
+    }
+
+    .topbar-light {
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #ffffff;
+      border-bottom: 1px solid #f1f5f9;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .chip-strip {
+      display: flex;
+      gap: 8px;
+      padding: 10px 14px;
+      overflow-x: auto;
+      background: #ffffff;
+      flex-shrink: 0;
+    }
+    .chip-strip::-webkit-scrollbar { display: none; }
+
+    .ui-chip {
+      padding: 6px 13px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: #1e293b;
+      font-size: 13px;
+      font-weight: 600;
+      border: none;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .ui-chip.active { background: #0f172a; color: #ffffff; }
+    .ui-chip.live { background: #386641; color: #ffffff; }
+
+    /* Shorts Horizontal Shelf (1000000148.jpg) */
+    .shorts-shelf {
+      display: flex;
+      gap: 10px;
+      padding: 4px 14px 12px;
+      overflow-x: auto;
+    }
+    .shorts-shelf::-webkit-scrollbar { display: none; }
+
+    .short-card {
+      width: 112px;
+      height: 186px;
+      border-radius: 12px;
+      flex-shrink: 0;
+      position: relative;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #ffffff;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .short-dots {
+      align-self: flex-end;
+      background: rgba(0, 0, 0, 0.45);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 14px;
+    }
+
+    /* Popup Action Menu (Exact 10 items from 1000000148.jpg) */
+    .menu-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.48);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 90;
+      padding: 20px;
+    }
+    .menu-backdrop.open { display: flex; }
+
+    .popup-menu-card {
+      width: 265px;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 18px;
+      padding: 10px 0;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .popup-menu-row {
+      padding: 11px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .popup-menu-row:hover { background: #f1f5f9; }
+
+    /* Feed Video Cards */
+    .feed-stack {
+      padding: 6px 14px 82px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .vid-thumb {
+      width: 100%;
+      height: 192px;
+      border-radius: 14px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .vid-strip {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 8px 12px;
+      font-weight: 800;
+      font-size: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* =========================================
+       5. LIVE REELS SCREEN (1000000147.jpg)
+       ========================================= */
+    #screen-reels {
+      background: radial-gradient(circle at 50% 48%, #7f2708 0%, #2b0d03 48%, #070709 88%);
+      justify-content: space-between;
+      padding: 14px 16px 76px;
+    }
+
+    .tandoor-glow {
+      width: 224px;
+      height: 224px;
+      margin: 0 auto;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff3b0 14%, #f48c06 46%, #d00000 74%, #1a0602 100%);
+      box-shadow: 0 0 60px rgba(244, 140, 6, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 68px;
+    }
+
+    .reel-sidebar {
+      position: absolute;
+      right: 14px;
+      bottom: 146px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* =========================================
+       6. CREATE & ZINI GENIE HUB (1000000138.jpg)
+       ========================================= */
+    #screen-create {
+      background: #090a10;
+      padding: 12px 16px 82px;
+    }
+
+    .neon-2x2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .neon-tile {
+      background: #121522;
+      border-radius: 18px;
+      padding: 18px 10px;
+      text-align: center;
+      border: 1.5px solid #3a86ff;
+      box-shadow: 0 0 18px rgba(58, 134, 255, 0.2);
+      cursor: pointer;
+    }
+    .neon-tile.pink { border-color: #ff2a85; box-shadow: 0 0 18px rgba(255, 42, 133, 0.2); }
+    .neon-tile.purple { border-color: #9d4edd; box-shadow: 0 0 18px rgba(157, 78, 221, 0.24); }
+    .neon-tile.green { border-color: #06d6a0; box-shadow: 0 0 18px rgba(6, 214, 160, 0.2); }
+
+    /* =========================================
+       7. ZINI GENIE MASCOT & FRAMES (1000000140 & 139)
+       ========================================= */
+    #screen-zini {
+      background: radial-gradient(circle at top, #172554, #070913 70%);
+      padding: 14px 16px 82px;
+      justify-content: space-between;
+    }
+
+    .zini-stage {
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 22px;
+      padding: 18px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .zini-char {
+      font-size: 56px;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      display: inline-block;
+    }
+
+    .zini-like-btn {
+      background: linear-gradient(180deg, #3b82f6, #1d4ed8);
+      color: #ffffff;
+      border: 3px solid #1e3a8a;
+      border-radius: 16px;
+      padding: 10px 26px;
+      font-size: 20px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .zini-sub-btn {
+      background: linear-gradient(180deg, #ef4444, #b91c1c);
+      color: #ffffff;
+      border: 3px solid #7f1d1d;
+      border-radius: 999px;
+      padding: 10px 24px;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    /* =========================================
+       8. FRIENDS CHAT LIVE (1000000144.jpg)
+       ========================================= */
+    #screen-chat {
+      background: radial-gradient(circle at 80% 10%, #2a0a42, #070812 65%);
+      padding: 12px 16px 82px;
+    }
+
+    .status-legend {
+      display: flex;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid #4c1d95;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 11px;
+      margin: 10px 0 14px;
+    }
+
+    .friend-row {
+      background: rgba(16, 20, 36, 0.92);
+      border: 1px solid #38bdf8;
+      border-radius: 16px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .avatar-ring {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      position: relative;
+      border: 2px solid #10b981;
+    }
+
+    .dot-ind {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      position: absolute;
+      bottom: -1px;
+      right: -1px;
+      border: 2px solid #070812;
+    }
+
+    .action-pills {
+      display: flex;
+      gap: 8px;
+      font-size: 15px;
+    }
+    .action-pills span {
+      background: rgba(56, 189, 248, 0.14);
+      padding: 6px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* =========================================
+       9. VIDEO CALL AD OVERLAY (1000000145.jpg)
+       ========================================= */
+    #screen-call-ad {
+      background: radial-gradient(circle, #21153b, #05060b);
+      padding: 18px 20px 26px;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .ad-neon-frame {
+      border: 2px solid #00f5d4;
+      border-radius: 22px;
+      padding: 18px;
+      background: rgba(11, 14, 26, 0.96);
+      box-shadow: 0 0 32px rgba(157, 78, 221, 0.45);
+    }
+
+    /* Bottom Navigation */
+    .bottom-bar {
+      height: 62px;
+      background: #0b0d17;
+      border-top: 1px solid #1e253d;
+      display: none;
+      justify-content: space-around;
+      align-items: center;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+    }
+    .bottom-bar.show { display: flex; }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      color: #94a3b8;
+      font-size: 11px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+    }
+    .tab-btn.active { color: #00f5d4; font-weight: 700; }
+
+    /* Toast */
+    .toast-pill {
+      position: absolute;
+      top: 38px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #ffffff;
+      border: 1px solid #00f5d4;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      z-index: 120;
+      display: none;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-shell">
+  <div class="toast-pill" id="toastPill">Done</div>
+
+  <!-- Status Bar -->
+  <div class="status-bar dark" id="topStatusBar">
+    <span>9:41</span>
+    <span>5G • 92%</span>
+  </div>
+
+  <!-- =========================================================
+       SCREEN 1: SPLASH & GET STARTED (1000000152.jpg + 154.jpg)
+       ========================================================= -->
+  <div class="screen active" id="screen-splash">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <!-- SVG Swirl Logo (1000000154.jpg) -->
+      <svg width="34" height="34" viewBox="0 0 100 100">
+        <defs>
+          <linearGradient id="jmSwirl" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ff6b9d"/>
+            <stop offset="50%" stop-color="#7b2cbf"/>
+            <stop offset="100%" stop-color="#00bbf9"/>
+          </linearGradient>
+        </defs>
+        <circle cx="50" cy="50" r="46" fill="#ffffff"/>
+        <path d="M50 12 A38 38 0 1 1 16 68 A28 28 0 1 0 68 32 A18 18 0 1 1 38 56" fill="none" stroke="url(#jmSwirl)" stroke-width="11" stroke-linecap="round"/>
+      </svg>
+      <button class="skip-pill" onclick="openScreen('screen-home')">Skip</button>
+    </div>
+
+    <div>
+      <div class="globe-wrap">
+        <div class="globe-aura"></div>
+        <div class="earth-sphere"></div>
+      </div>
+      <div class="title-gold" style="margin-top: 26px;">JAN MANCH</div>
+      <p style="color: #cbd5e1; font-size: 14px; margin-top: 10px;">Mix of Instagram, YouTube &amp; Facebook</p>
+    </div>
+
+    <button class="btn-get-started" onclick="openScreen('screen-language')">Get Started</button>
+  </div>
+
+  <!-- =========================================================
+       SCREEN 2: LANGUAGE SELECTION (1000000150.jpg)
+       ========================================================= -->
+  <div class="screen" id="screen-language">
+    <div style="text-align: center;">
+      <div class="earth-sphere" style="width: 68px; height: 68px; margin: 0 auto;"></div>
+      <div class="title-3d-rainbow" style="font-size: 27px; margin-top: 6px;">JAN MANCH</div>
+      <div style="color: #ff9ebb; font-weight: 700; font-size: 15px;">Manch Pe Aao Apni Bhasha Me</div>
+      <div style="color: #94a3b8; font-size: 12px;">Choose your preferred language to continue</div>
+    </div>
+
+    <div class="lang-scroll">
+      <div class="lang-row selected" onclick="chooseLang(this, 'Hindi')">
+        <div style="display:flex;align-items:center;gap:12px;"><div class="flag-in">IN</div><div><b>Hindi हिन्दी</b><div style="font-size:11px;color:#38bdf8;">50M+ users • Selected</div></div></div>
+        <span>✔</span>
+      </div>
+      <div class="lang-row" onclick="chooseLang(this, 'English')">
+        <div style="display:flex;align-items:center;gap:12px;"><div class="flag-uk">UK</div><div><b>English</b></div></div>
+        <span>›</span>
+      </div>
+      <div class="lang-row" onclick="chooseLang(this, 'Bhojpuri')">
+        <div style="display:flex;align-items:center;gap:12px;"><div class="flag-in">IN</div><div><b>Bhojpuri भोजपुरी</b><div style="font-size:11px;color:#94a3b8;">Apna UP-Bihar</div></div></div>
+        <span>›</span>
+      </div>
+      <div class="lang-row" onclick="chooseLang(this, 'Awadhi')">
+        <div style="display:flex;align-items:center;gap:12px;"><div class="flag-in" style="background:#1e1b4b;color:#fbbf24;">🪔</div><div><b>Awadhi</b><div style="font-size:11px;color:#94a3b8;">Purvanchal</div></div></div>
+        <span>›</span>
+      </div>
+      <div class="lang-row" onclick="chooseLang(this, 'Bengali')">
+        <div style="display:flex;align-items:center;gap:12px;"><div class="flag-in">IN</div><div><b>Bengali বাংলা</b><div style="font-size:11px;color:#94a3b8;">West Bengal</div></div></div>
+        <span>›</span>
+      </div>
+      <div class="lang-row" onclick="chooseLang(this, 'Marathi')">
+        <div style="display:flex;align-items:center;gap:12px;"><div class="flag-in">IN</div><div><b>Marathi मराठी</b><div style="font-size:11px;color:#94a3b8;">Maharashtra</div></div></div>
+        <span>›</span>
+      </div>
+      <div class="lang-row" onclick="chooseLang(this, 'Tamil')">
+        <div style="display:flex;align-items:center;gap:12px;"><div class="flag-in">IN</div><div><b>Tamil தமிழ்</b><div style="font-size:11px;color:#94a3b8;">Tamil Nadu</div></div></div>
+        <span>›</span>
+      </div>
+      <div class="lang-row" onclick="chooseLang(this, 'Telugu')">
+        <div style="display:flex;align-items:center;gap:12px;"><div class="flag-in">IN</div><div><b>Telugu తెలుగు</b><div style="font-size:11px;color:#94a3b8;">Andhra Pradesh / Telangana</div></div></div>
+        <span>›</span>
+      </div>
+      <div class="lang-row" onclick="chooseLang(this, 'Gujarati')">
+        <div style="display:flex;align-items:center;gap:12px;"><div class="flag-in">IN</div><div><b>Gujarati ગુજરાતી</b><div style="font-size:11px;color:#94a3b8;">Gujarat</div></div></div>
+        <span>›</span>
+      </div>
+      <div class="lang-row" onclick="chooseLang(this, 'Punjabi')">
+        <div style="display:flex;align-items:center;gap:12px;"><div class="flag-in">IN</div><div><b>Punjabi ਪੰਜਾਬੀ</b><div style="font-size:11px;color:#94a3b8;">Punjab</div></div></div>
+        <span>›</span>
+      </div>
+    </div>
+
+    <button class="btn-cyan-full" id="langBtnText" onclick="openScreen('screen-login')">Continue with Hindi →</button>
+  </div>
+
+  <!-- =========================================================
+       SCREEN 3: WELCOME & SIGN IN (1000000149.jpg + 151.jpg)
+       ========================================================= -->
+  <div class="screen" id="screen-login">
+    <div class="hero-glass-box">
+      <div class="earth-sphere" style="width: 132px; height: 132px; margin: 0 auto;"></div>
+      <div class="title-3d-rainbow" style="margin-top: 10px;">JAN MANCH</div>
+      <h3 style="color: #ffd166; margin-top: 4px; font-size: 18px;">Welcome to JAN MANCH</h3>
+      <p style="color: #cbd5e1; font-size: 13px; margin-top: 4px;">Connect. Share. Discover.</p>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:13px;">
+      <button class="auth-pill" onclick="openScreen('screen-home')"><span style="color:#4285F4;font-weight:900;font-size:20px;">G</span> Continue with Google</button>
+      <button class="auth-pill" onclick="openScreen('screen-home')"><span style="color:#ff2a85;font-size:18px;">✉</span> Continue with Email</button>
+      <button class="auth-pill" onclick="openScreen('screen-home')"><span style="color:#00f5d4;font-size:18px;">📞</span> Continue with Phone Number</button>
+    </div>
+
+    <p style="font-size: 11px; color: #94a3b8;">By continuing you agree to our <u>Terms of Service</u> • <u>Privacy Policy</u></p>
+  </div>
+
+  <!-- =========================================================
+       SCREEN 4: HOME FEED & SHORTS POPUP (1000000142 & 148)
+       ========================================================= -->
+  <div class="screen light-ui" id="screen-home">
+    <div class="topbar-light">
+      <div style="display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;">
+        <div class="earth-mini"></div>
+        <span>JAN MANCH App</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;font-size:18px;">
+        <span style="cursor:pointer;" onclick="openScreen('screen-search')">🔍</span>
+        <span style="cursor:pointer;" onclick="notify('Cast to nearby screen')">📺</span>
+        <span style="cursor:pointer;" onclick="notify('Notifications checked')">🔔</span>
+        <span style="cursor:pointer;background:#3a86ff;color:#fff;border-radius:50%;padding:2px 7px;font-size:12px;font-weight:700;" onclick="openScreen('screen-channel')">KS</span>
+      </div>
+    </div>
+
+    <div class="chip-strip">
+      <button class="ui-chip active">All</button>
+      <button class="ui-chip live" onclick="openScreen('screen-reels')">Live</button>
+      <button class="ui-chip" onclick="openScreen('screen-channel')">Cooking</button>
+      <button class="ui-chip">Programming</button>
+      <button class="ui-chip">Music</button>
+      <button class="ui-chip">Gaming</button>
+      <button class="ui-chip">News</button>
+    </div>
+
+    <!-- Shorts Shelf (1000000148.jpg) -->
+    <div style="padding: 4px 14px 6px; display:flex; justify-content:space-between; align-items:center;">
+      <b style="font-size: 16px;">Shorts</b>
+      <span style="font-size: 18px; color: #64748b;">›</span>
+    </div>
+
+    <div class="shorts-shelf">
+      <div class="short-card" style="background: linear-gradient(180deg, #7209b7, #f72585);" onclick="openScreen('screen-reels')">
+        <div class="short-dots" onclick="event.stopPropagation(); togglePopupMenu(true)">⋮</div>
+        <div style="text-align:center;font-size:32px;">🌍</div>
+        <div style="font-size:11px;font-weight:700;">Cooking Hack • 120K views</div>
+      </div>
+      <div class="short-card" style="background: linear-gradient(180deg, #0f172a, #1e3a8a);" onclick="openScreen('screen-reels')">
+        <div class="short-dots" onclick="event.stopPropagation(); togglePopupMenu(true)">⋮</div>
+        <div style="text-align:center;font-size:32px;">💻</div>
+        <div style="font-size:11px;font-weight:700;">App Dev Tips • 95K views</div>
+      </div>
+      <div class="short-card" style="background: linear-gradient(180deg, #0284c7, #065f46);" onclick="openScreen('screen-reels')">
+        <div class="short-dots" onclick="event.stopPropagation(); togglePopupMenu(true)">⋮</div>
+        <div style="text-align:center;font-size:32px;">🏞️</div>
+        <div style="font-size:11px;font-weight:700;">Himachal Lake • 210K views</div>
+      </div>
+      <div class="short-card" style="background: linear-gradient(180deg, #311042, #be185d);" onclick="openScreen('screen-reels')">
+        <div class="short-dots" onclick="event.stopPropagation(); togglePopupMenu(true)">⋮</div>
+        <div style="text-align:center;font-size:32px;">🎮</div>
+        <div style="font-size:11px;font-weight:700;">Gaming • 340K views</div>
+      </div>
+    </div>
+
+    <!-- Recommended Feed (1000000142.jpg) -->
+    <div style="padding: 6px 14px 4px;">
+      <b style="font-size: 16px;">Recommended</b>
+      <div style="font-size: 11px; color: #64748b;">Based on your interests</div>
+    </div>
+
+    <div class="feed-stack">
+      <div onclick="openScreen('screen-player')">
+        <div class="vid-thumb" style="background: linear-gradient(135deg, #7f1d1d, #ea580c, #fbbf24);">
+          <span style="font-size: 56px;">🍛</span>
+          <div class="vid-strip" style="background: rgba(153,27,27,0.92); color:#fff;">
+            <span>Butter Chicken Classic</span>
+            <span style="background:#000;padding:2px 6px;border-radius:4px;font-size:12px;">25:43</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:8px;">
+          <div style="width:36px;height:36px;border-radius:50%;background:#ea580c;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0;">JM</div>
+          <div>
+            <div style="font-weight:700;font-size:14px;">Butter Chicken | Classic Recipe | Easy Step by Step</div>
+            <div style="font-size:12px;color:#64748b;">Cooking • 2.4M views • 3 days ago</div>
+          </div>
+        </div>
+      </div>
+
+      <div onclick="openScreen('screen-player')">
+        <div class="vid-thumb" style="background: linear-gradient(135deg, #090d16, #1e293b, #0284c7);">
+          <div style="font-family:monospace;color:#38bdf8;font-size:13px;">&lt;JAN-MANCH&gt; Crash Course &lt;/JAN-MANCH&gt;</div>
+          <div class="vid-strip" style="background: rgba(0,0,0,0.75); color:#fff;">
+            <span>19 Crash Course Explained</span>
+            <span style="background:#000;padding:2px 6px;border-radius:4px;font-size:12px;">19:10</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:8px;">
+          <div style="width:36px;height:36px;border-radius:50%;background:#0284c7;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0;">&lt;/&gt;</div>
+          <div>
+            <div style="font-weight:700;font-size:14px;">19 Crash Course — Full App Architecture Explained</div>
+            <div style="font-size:12px;color:#64748b;">Dev • 1.1M views • 1 week ago</div>
+          </div>
+        </div>
+      </div>
+
+      <div onclick="openScreen('screen-player')">
+        <div class="vid-thumb" style="background: linear-gradient(180deg, #38bdf8, #bae6fd 48%, #15803d 52%, #14532d);">
+          <span style="font-size: 54px;">🏔️</span>
+          <div class="vid-strip" style="background: rgba(6,78,59,0.85); color:#fff;">
+            <span>Himachal Mountain Guide</span>
+            <span style="background:#000;padding:2px 6px;border-radius:4px;font-size:12px;">16:45</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:8px;">
+          <div style="width:36px;height:36px;border-radius:50%;background:#15803d;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0;">KS</div>
+          <div>
+            <div style="font-weight:700;font-size:14px;">Solo Travel to Himachal | Complete Mountain Guide</div>
+            <div style="font-size:12px;color:#64748b;">KSingh Travel • 967K views • 5 days ago</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SCREEN 5: SEARCH FEED (1000000141.jpg)
+       ========================================================= -->
+  <div class="screen light-ui" id="screen-search">
+    <div class="topbar-light" style="gap: 10px;">
+      <span style="font-size: 20px; cursor: pointer;" onclick="openScreen('screen-home')">←</span>
+      <input type="text" value="JAN MANCH App" style="flex:1; padding:8px 14px; border-radius:999px; border:none; background:#f1f5f9; font-size:14px;" />
+      <span>🎤</span>
+      <span>🔍</span>
+    </div>
+    <div class="chip-strip">
+      <button class="ui-chip active">All</button>
+      <button class="ui-chip">Butter Chicken</button>
+      <button class="ui-chip">Naan</button>
+      <button class="ui-chip">Biryani</button>
+      <button class="ui-chip">Desserts</button>
+    </div>
+    <div class="feed-stack">
+      <div onclick="openScreen('screen-player')">
+        <div class="vid-thumb" style="background: linear-gradient(135deg, #451a03, #b45309, #fde047);">
+          <span style="font-size: 58px;">🫓</span>
+          <div class="vid-strip" style="background: #facc15; color: #0f172a;">
+            <span>Naan Kitne Watt</span>
+            <span style="background:#0f172a;color:#fff;padding:2px 6px;border-radius:4px;font-size:12px;">7:32</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:8px;">
+          <div class="earth-mini"></div>
+          <div>
+            <div style="font-weight:700;font-size:14px;">Naan Kitne Watt — Tandoor Style at Home</div>
+            <div style="font-size:12px;color:#64748b;">Cooking Hack • 1.2M views • 2 weeks ago</div>
+          </div>
+        </div>
+      </div>
+
+      <div onclick="openScreen('screen-player')">
+        <div class="vid-thumb" style="background: linear-gradient(135deg, #7f1d1d, #dc2626, #fb923c);">
+          <span style="font-size: 58px;">🍲</span>
+          <div class="vid-strip" style="background: #dc2626; color: #ffffff;">
+            <span>JAN MANCH Special</span>
+            <span style="background:#0f172a;color:#fff;padding:2px 6px;border-radius:4px;font-size:12px;">12:45</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:8px;">
+          <div class="earth-mini"></div>
+          <div>
+            <div style="font-weight:700;font-size:14px;">Butter Chicken Recipe — Creamy &amp; Easy | JAN MANCH Special</div>
+            <div style="font-size:12px;color:#64748b;">Cooking Hack • 980K views • 2 weeks ago</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SCREEN 6: VIDEO PLAYER (1000000143.jpg)
+       ========================================================= -->
+  <div class="screen light-ui" id="screen-player">
+    <div class="vid-thumb" style="border-radius:0; height:225px; background:linear-gradient(135deg,#7f1d1d,#ea580c); flex-shrink:0;">
+      <span onclick="openScreen('screen-home')" style="position:absolute;top:12px;left:14px;background:rgba(0,0,0,0.6);color:#fff;padding:4px 10px;border-radius:8px;font-size:13px;cursor:pointer;">← Back</span>
+      <span style="font-size:66px;">🍲</span>
+      <div style="position:absolute;bottom:8px;left:12px;background:rgba(0,0,0,0.7);color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;">0:01 / 25:43</div>
+    </div>
+
+    <div style="padding: 14px;">
+      <h3 style="font-size: 18px; line-height: 1.3;">19 Crash Course Butter Chicken Recipe</h3>
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-top:12px;">
+        <div style="display:flex; align-items:center; gap:10px; cursor:pointer;" onclick="openScreen('screen-channel')">
+          <div class="earth-mini"></div>
+          <div><b>@JANMANCH</b><div style="font-size:12px;color:#64748b;">52K likes • 1.8M views</div></div>
+        </div>
+        <button id="playerSubBtn" onclick="toggleSubscribe('playerSubBtn')" style="background:#dc2626;color:#fff;border:none;padding:8px 16px;border-radius:999px;font-weight:700;cursor:pointer;">Subscribe</button>
+      </div>
+
+      <div style="display:flex; gap:8px; margin-top:14px; overflow-x:auto;">
+        <button class="ui-chip" onclick="notify('Liked 52K 👍')">👍 52K</button>
+        <button class="ui-chip" onclick="notify('Disliked')">👎 Dislike</button>
+        <button class="ui-chip" onclick="notify('Shared link')">↗ Share</button>
+        <button class="ui-chip" onclick="notify('Saved to playlist')">🔖 Save</button>
+      </div>
+
+      <!-- Up Next Card (1000000143.jpg) -->
+      <div style="margin-top: 18px;" onclick="openScreen('screen-search')">
+        <div class="vid-thumb" style="height: 165px; background: linear-gradient(135deg, #78350f, #d97706, #fef08a);">
+          <span style="font-size: 52px;">🫓</span>
+          <div class="vid-strip" style="background: #bef264; color: #0f172a;">
+            <span>Naan Kitne Watt</span>
+            <span style="background:#0f172a;color:#fff;padding:2px 6px;border-radius:4px;font-size:12px;">7:32</span>
+          </div>
+        </div>
+        <div style="font-size: 12px; color: #64748b; margin-top: 6px;">Cooking Hack • 2 weeks ago • 890K views</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SCREEN 7: COOKING CHANNEL PROFILE (1000000146.jpg)
+       ========================================================= -->
+  <div class="screen light-ui" id="screen-channel">
+    <div class="topbar-light">
+      <span style="font-size:20px;cursor:pointer;" onclick="openScreen('screen-home')">←</span>
+      <b>Jan Manch App</b>
+      <span>🔍 •••</span>
+    </div>
+
+    <div style="height: 88px; background: linear-gradient(90deg, #7c2d12, #dc2626, #ca8a04); display:flex; align-items:center; justify-content:center; font-size:28px;">🌿 🌶️ 🧄 🍋</div>
+
+    <div style="padding: 14px;">
+      <div style="display:flex; gap:12px; align-items:center;">
+        <div class="earth-sphere" style="width: 62px; height: 62px; flex-shrink:0;"></div>
+        <div>
+          <h3 style="font-size: 19px;">Jan Manch Cooking</h3>
+          <div style="font-size: 12px; color: #475569;">@JanManchCooking</div>
+          <div style="font-size: 12px; color: #64748b;">1.2M subscribers • 128 videos</div>
+        </div>
+      </div>
+
+      <p style="font-size: 12px; color: #334155; margin-top: 10px;">
+        Simple, delicious recipes for home cooks 🌱 New videos every Tue &amp; Fri | Business: contact@ksinghcooking.com
+      </p>
+
+      <div style="display:flex; gap:8px; margin-top:12px;">
+        <button class="ui-chip" style="flex:1;border:1px solid #cbd5e1;background:#fff;" onclick="notify('Customize channel opened')">Customize channel</button>
+        <button class="ui-chip" style="flex:1;border:1px solid #cbd5e1;background:#fff;" onclick="notify('Manage videos opened')">Manage videos</button>
+      </div>
+
+      <div style="display:flex; justify-content:space-around; border-bottom:1px solid #e2e8f0; margin-top:14px; padding-bottom:8px; font-weight:700; font-size:13px;">
+        <span style="border-bottom:2px solid #0f172a; padding-bottom:6px;">Videos</span>
+        <span style="color:#64748b;">Playlists</span>
+        <span style="color:#64748b;">About</span>
+      </div>
+
+      <!-- 2x2 Channel Grid (1000000146.jpg) -->
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; padding-bottom:75px;">
+        <div onclick="openScreen('screen-player')">
+          <div style="height:95px;border-radius:10px;background:linear-gradient(135deg,#9a3412,#ea580c);display:flex;align-items:center;justify-content:center;font-size:32px;position:relative;">🍗<span style="position:absolute;bottom:4px;right:6px;background:rgba(0,0,0,0.75);color:#fff;font-size:10px;padding:1px 5px;border-radius:4px;">14:32</span></div>
+          <div style="font-size:12px;font-weight:700;margin-top:4px;">Crispy Air Fryer Butter Chicken in 15 Mins</div>
+          <div style="font-size:10px;color:#64748b;">482K views • 2 days ago</div>
+        </div>
+        <div onclick="openScreen('screen-player')">
+          <div style="height:95px;border-radius:10px;background:linear-gradient(135deg,#b91c1c,#f59e0b);display:flex;align-items:center;justify-content:center;font-size:32px;position:relative;">🍝<span style="position:absolute;bottom:4px;right:6px;background:rgba(0,0,0,0.75);color:#fff;font-size:10px;padding:1px 5px;border-radius:4px;">11:45</span></div>
+          <div style="font-size:12px;font-weight:700;margin-top:4px;">One-Pot Garlic Tomato Pasta | Easy Weeknight</div>
+          <div style="font-size:10px;color:#64748b;">310K views • 1 week ago</div>
+        </div>
+        <div onclick="openScreen('screen-player')">
+          <div style="height:95px;border-radius:10px;background:linear-gradient(135deg,#78350f,#d97706);display:flex;align-items:center;justify-content:center;font-size:32px;position:relative;">🫓<span style="position:absolute;bottom:4px;right:6px;background:rgba(0,0,0,0.75);color:#fff;font-size:10px;padding:1px 5px;border-radius:4px;">9:21</span></div>
+          <div style="font-size:12px;font-weight:700;margin-top:4px;">Homemade Naan Without Oven</div>
+          <div style="font-size:10px;color:#64748b;">1.1M views • 3 weeks ago</div>
+        </div>
+        <div onclick="openScreen('screen-player')">
+          <div style="height:95px;border-radius:10px;background:linear-gradient(135deg,#ca8a04,#fde047);display:flex;align-items:center;justify-content:center;font-size:32px;position:relative;">🥭<span style="position:absolute;bottom:4px;right:6px;background:rgba(0,0,0,0.75);color:#fff;font-size:10px;padding:1px 5px;border-radius:4px;">5:12</span></div>
+          <div style="font-size:12px;font-weight:700;margin-top:4px;">5-Minute Mango Lassi</div>
+          <div style="font-size:10px;color:#64748b;">265K views • 1 month ago</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SCREEN 8: LIVE REEL (1000000147.jpg)
+       ========================================================= -->
+  <div class="screen" id="screen-reels">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <div class="earth-mini"></div>
+        <span class="title-gold" style="font-size: 22px;">JAN MANCH</span>
+      </div>
+      <span style="background:#dc2626;color:#fff;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:800;">● LIVE</span>
+    </div>
+
+    <div class="tandoor-glow">🫓</div>
+
+    <div class="reel-sidebar">
+      <div style="cursor:pointer;" onclick="notify('Liked Live Reel! ❤️')"><div style="font-size:24px;">🤍</div>124K</div>
+      <div style="cursor:pointer;" onclick="notify('Comments: 8.9K')"><div style="font-size:24px;">💬</div>8.9K</div>
+      <div style="cursor:pointer;" onclick="notify('Shared Live Reel')"><div style="font-size:24px;">➤</div>3.1K</div>
+      <div style="cursor:pointer;" onclick="togglePopupMenu(true)"><div style="font-size:22px;">⋮</div></div>
+    </div>
+
+    <div>
+      <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+        <div class="earth-mini"></div>
+        <div><b>Jan Manch</b><div style="font-size:11px;color:#cbd5e1;">1.2M followers</div></div>
+      </div>
+      <p style="font-size: 13px; margin-bottom: 10px;">Naan Kitne Watt Tandoor me kaise banta hai #naan #butternaan #ksingh</p>
+      <button id="reelSubBtn" onclick="toggleSubscribe('reelSubBtn')" style="width:100%;padding:12px;border-radius:10px;border:none;background:#1d8cf8;color:#fff;font-size:15px;font-weight:700;cursor:pointer;">Subscribe</button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SCREEN 9: CREATE / UPLOAD & CHAT OPTIONS (1000000138.jpg)
+       ========================================================= -->
+  <div class="screen" id="screen-create">
+    <div style="display:flex; align-items:center; justify-content:space-between;">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <div class="earth-mini"></div>
+        <span class="title-3d-rainbow" style="font-size: 22px;">JAN MANCH</span>
+      </div>
+      <span style="background:#dc2626;color:#fff;padding:3px 9px;border-radius:6px;font-size:11px;font-weight:800;">● LIVE</span>
+    </div>
+
+    <h3 style="margin-top: 14px; font-size: 18px;">Create / Upload</h3>
+    <div class="neon-2x2">
+      <div class="neon-tile" onclick="notify('Opening Gallery to Upload Video...')">
+        <div style="font-size: 28px; color: #38bdf8;">⬆</div>
+        <div style="font-weight: 700; margin-top: 6px;">Upload Video</div>
+        <div style="font-size: 11px; color: #94a3b8;">From gallery</div>
+      </div>
+      <div class="neon-tile pink" onclick="openScreen('screen-reels')">
+        <div style="font-size: 28px; color: #ff2a85;">▶</div>
+        <div style="font-weight: 700; margin-top: 6px;">Go Live</div>
+        <div style="font-size: 11px; color: #94a3b8;">Stream now</div>
+      </div>
+      <div class="neon-tile purple" onclick="openScreen('screen-reels')">
+        <div style="font-size: 28px; color: #c084fc;">🎬</div>
+        <div style="font-weight: 700; margin-top: 6px;">Create Shorts/Reels</div>
+        <div style="font-size: 11px; color: #94a3b8;">Up to 60s</div>
+      </div>
+      <div class="neon-tile green" onclick="notify('Create Photo or Text Post')">
+        <div style="font-size: 28px; color: #34d399;">＋</div>
+        <div style="font-weight: 700; margin-top: 6px;">Create Post</div>
+        <div style="font-size: 11px; color: #94a3b8;">Photo or text</div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px;">
+      <h3 style="font-size: 18px;">Chat Options</h3>
+      <span style="font-size:12px;color:#38bdf8;cursor:pointer;" onclick="openScreen('screen-chat')">See all ›</span>
+    </div>
+
+    <div class="neon-2x2">
+      <div class="neon-tile purple" onclick="openScreen('screen-zini')">
+        <div style="font-size: 38px;">🧞‍♂️</div>
+        <div style="font-weight: 700; margin-top: 4px;">Chat to ZINI</div>
+        <div style="font-size: 11px; color: #94a3b8;">Talk to ZINI Genie</div>
+      </div>
+      <div class="neon-tile green" onclick="openScreen('screen-chat')">
+        <div style="font-size: 38px;">👥</div>
+        <div style="font-weight: 700; margin-top: 4px;">Friends Chat</div>
+        <div style="font-size: 11px; color: #94a3b8;">Live Chat • Video • Audio Call</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SCREEN 10: ZINI GENIE ANIMATION FRAMES (1000000140 & 139)
+       ========================================================= -->
+  <div class="screen" id="screen-zini">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <span style="font-size:20px;cursor:pointer;" onclick="openScreen('screen-create')">←</span>
+      <b>ZINI Genie AI &amp; Interactive Stickers</b>
+    </div>
+
+    <div class="zini-stage">
+      <div id="ziniFrameLabel" style="font-size:12px;font-weight:800;color:#2563eb;margin-bottom:6px;">Frame 1 — Ready</div>
+      <div class="zini-char" id="ziniEmoji">🧞‍♂️</div>
+      <p id="ziniSpeech" style="font-size:13px;color:#334155;margin:8px 0 12px;">Tap Like or Subscribe below to trigger ZINI's 3-frame animation!</p>
+
+      <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+        <button class="zini-like-btn" onclick="playZiniFrames('like')">👍 Like</button>
+        <button class="zini-sub-btn" onclick="playZiniFrames('sub')">SUBSCRIBE 🔔</button>
+      </div>
+    </div>
+
+    <div style="background:rgba(255,255,255,0.06);border-radius:16px;padding:12px;">
+      <div style="font-size:12px;color:#93c5fd;margin-bottom:6px;">Ask ZINI Genie anything:</div>
+      <div style="display:flex;gap:8px;">
+        <input id="ziniInput" type="text" placeholder="Type message to ZINI..." style="flex:1;padding:10px;border-radius:10px;border:none;background:#1e293b;color:#fff;font-size:13px;" />
+        <button onclick="askZini()" style="padding:10px 14px;border-radius:10px;border:none;background:#00f5d4;color:#04241e;font-weight:800;cursor:pointer;">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SCREEN 11: FRIENDS CHAT LIVE (1000000144.jpg)
+       ========================================================= -->
+  <div class="screen" id="screen-chat">
+    <div style="display:flex; align-items:center; justify-content:space-between;">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span style="font-size:20px;cursor:pointer;" onclick="openScreen('screen-create')">‹</span>
+        <div class="earth-mini"></div>
+        <b style="color:#38bdf8;font-size:17px;">JAN MANCH LIVE</b>
+      </div>
+      <span>🔔</span>
+    </div>
+
+    <div class="status-legend">
+      <span>🟢 Green dot: Live</span>
+      <span>🔴 Red dot: Offline</span>
+      <span>🟡 Yellow: Elsewhere</span>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <b style="color:#c084fc;font-size:18px;">Friends Chat</b>
+      <span style="color:#94a3b8;font-size:13px;">5 friends</span>
+    </div>
+
+    <div class="friend-row">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div class="avatar-ring">A<span class="dot-ind" style="background:#10b981;"></span></div>
+        <div><b>Alex</b><div style="font-size:11px;color:#10b981;">LIVE • Now active</div></div>
+      </div>
+      <div class="action-pills"><span onclick="notify('Chat with Alex')">💬</span><span onclick="launchCallAd()">📹</span><span onclick="notify('Audio calling Alex')">📞</span></div>
+    </div>
+
+    <div class="friend-row" style="border-color:#facc15;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div class="avatar-ring" style="border-color:#facc15;">M<span class="dot-ind" style="background:#facc15;"></span></div>
+        <div><b>Mia</b><div style="font-size:11px;color:#facc15;">Online elsewhere • Other App</div></div>
+      </div>
+      <div class="action-pills"><span onclick="notify('Chat with Mia')">💬</span><span onclick="launchCallAd()">📹</span><span onclick="notify('Audio calling Mia')">📞</span></div>
+    </div>
+
+    <div class="friend-row" style="border-color:#f43f5e;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div class="avatar-ring" style="border-color:#f43f5e;">J<span class="dot-ind" style="background:#f43f5e;"></span></div>
+        <div><b>Jordan</b><div style="font-size:11px;color:#fb7185;">Offline • Last seen 2h ago</div></div>
+      </div>
+      <div class="action-pills"><span onclick="notify('Message left for Jordan')">💬</span><span onclick="launchCallAd()">📹</span><span onclick="notify('Calling Jordan')">📞</span></div>
+    </div>
+
+    <div class="friend-row">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div class="avatar-ring">P<span class="dot-ind" style="background:#10b981;"></span></div>
+        <div><b>Priya</b><div style="font-size:11px;color:#10b981;">LIVE • Now active</div></div>
+      </div>
+      <div class="action-pills"><span onclick="notify('Chat with Priya')">💬</span><span onclick="launchCallAd()">📹</span><span onclick="notify('Audio calling Priya')">📞</span></div>
+    </div>
+
+    <div class="friend-row" style="border-color:#facc15;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div class="avatar-ring" style="border-color:#facc15;">R<span class="dot-ind" style="background:#facc15;"></span></div>
+        <div><b>Rohan</b><div style="font-size:11px;color:#facc15;">Online elsewhere • Other App</div></div>
+      </div>
+      <div class="action-pills"><span onclick="notify('Chat with Rohan')">💬</span><span onclick="launchCallAd()">📹</span><span onclick="notify('Audio calling Rohan')">📞</span></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SCREEN 12: LIVE VIDEO CALL STARTING & AD (1000000145.jpg)
+       ========================================================= -->
+  <div class="screen" id="screen-call-ad">
+    <div style="display:flex;align-items:center;justify-content:center;gap:8px;">
+      <div class="earth-mini"></div>
+      <b style="font-size:18px;letter-spacing:1px;">JAN MANCH LIVE</b>
+    </div>
+
+    <div style="color:#7dd3fc;font-weight:700;">Video Call Starting...</div>
+
+    <div class="ad-neon-frame">
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#94a3b8;">
+        <span>Advertisement — Watch 5 sec to start call</span>
+        <span onclick="openScreen('screen-chat')" style="border:1px solid #475569;padding:2px 8px;border-radius:6px;cursor:pointer;">Skip</span>
+      </div>
+
+      <div id="callTimer" style="font-size: 48px; font-weight: 900; color: #7dd3fc; margin: 10px 0;">5..4</div>
+      <div style="font-size: 52px;">🎧</div>
+      <h3 style="color: #f472b6; margin-top: 6px; font-size: 20px;">NeoPods Pro — 40% OFF</h3>
+      <p style="font-size: 11px; color: #cbd5e1; margin-top: 4px;">Crystal-clear sound • 24h battery • Limited time offer</p>
+      <div style="margin-top: 12px; font-size: 12px; color: #34d399; font-weight: 600;">Earn more — Ad revenue enabled</div>
+    </div>
+
+    <div style="display:flex;justify-content:center;gap:24px;">
+      <button onclick="notify('Mic toggled')" style="width:52px;height:52px;border-radius:50%;border:none;background:#334155;color:#fff;font-size:20px;cursor:pointer;">🎤</button>
+      <button onclick="notify('Camera toggled')" style="width:52px;height:52px;border-radius:50%;border:none;background:#334155;color:#fff;font-size:20px;cursor:pointer;">📷</button>
+      <button onclick="openScreen('screen-chat')" style="width:52px;height:52px;border-radius:50%;border:none;background:#dc2626;color:#fff;font-size:20px;cursor:pointer;">📵</button>
+    </div>
+
+    <div style="border:1px solid #38bdf8;border-radius:10px;padding:8px;font-size:11px;color:#cbd5e1;">
+      Your call will connect automatically when the ad finishes
+    </div>
+  </div>
+
+  <!-- =========================================================
+       POPUP OPTIONS MODAL (Exact 10 items from 1000000148.jpg)
+       ========================================================= -->
+  <div class="menu-backdrop" id="popupMenu" onclick="togglePopupMenu(false)">
+    <div class="popup-menu-card" onclick="event.stopPropagation()">
+      <div class="popup-menu-row" onclick="menuAction('Play on different device')">📺 Play on different device</div>
+      <div class="popup-menu-row" onclick="menuAction('Play next in queue')">➕ Play next in queue</div>
+      <div class="popup-menu-row" onclick="menuAction('Play last in queue')">≡ Play last in queue</div>
+      <div class="popup-menu-row" onclick="menuAction('Saved to Watch later')">🕒 Save to Watch later</div>
+      <div class="popup-menu-row" onclick="menuAction('Saved to playlist')">🔖 Save to playlist</div>
+      <div class="popup-menu-row" onclick="menuAction('Downloading video...')">⬇ Download</div>
+      <div class="popup-menu-row" onclick="menuAction('Share sheet opened')">↗ Share</div>
+      <div class="popup-menu-row" onclick="menuAction('Marked Not interested')">🚫 Not interested</div>
+      <div class="popup-menu-row" onclick="menuAction('Channel hidden')">⊘ Don't recommend channel</div>
+      <div class="popup-menu-row" onclick="menuAction('Report submitted')">⚑ Report</div>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAVIGATION BAR -->
+  <div class="bottom-bar" id="bottomBar">
+    <button class="tab-btn active" onclick="openScreen('screen-home')"><span>🏠</span>Home</button>
+    <button class="tab-btn" onclick="openScreen('screen-reels')"><span>🎬</span>Shorts</button>
+    <button class="tab-btn" onclick="openScreen('screen-create')"><span>➕</span>Create</button>
+    <button class="tab-btn" onclick="openScreen('screen-chat')"><span>💬</span>Live Chat</button>
+    <button class="tab-btn" onclick="openScreen('screen-channel')"><span>👤</span>Library</button>
+  </div>
+</div>
+
 <script>
-function show(id){document.querySelectorAll('.page').forEach(x=>x.classList.remove('on'));let p=document.getElementById(id);if(p)p.classList.add('on');document.querySelectorAll('.bottom button').forEach(b=>b.classList.toggle('sel',b.dataset.id===id));window.scrollTo(0,0)}
-function toast(s){let t=document.getElementById('toast');t.textContent=s;t.style.display='block';clearTimeout(window.tt);window.tt=setTimeout(()=>t.style.display='none',2600)}
-function like(b){b.textContent=b.textContent.includes('♥')?'♡ Like':'♥ Liked'}
-function askZini(){let i=document.getElementById('ziniText'),v=i.value.trim();if(!v)return toast('Pehle message likho');let r=document.getElementById('ziniReplies');let q=document.createElement('div');q.className='chatbubble mine';q.textContent=v;r.appendChild(q);let a=document.createElement('div');a.className='chatbubble';a.textContent='ZINI AI abhi demo mode mein hai. Gemini backend connect hone par jawab dega.';r.appendChild(a);i.value=''}
-</script></body></html>
-                                                                                                                                                                                       
+  const lightScreens = ['screen-home', 'screen-search', 'screen-player', 'screen-channel'];
+  const tabScreens = ['screen-home', 'screen-search', 'screen-player', 'screen-channel', 'screen-reels', 'screen-create', 'screen-zini', 'screen-chat'];
+  let callInterval = null;
+
+  function openScreen(screenId) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    const next = document.getElementById(screenId);
+    if (next) next.classList.add('active');
+
+    const bar = document.getElementById('topStatusBar');
+    bar.className = lightScreens.includes(screenId) ? 'status-bar light' : 'status-bar dark';
+
+    const nav = document.getElementById('bottomBar');
+    if (tabScreens.includes(screenId)) {
+      nav.classList.add('show');
+    } else {
+      nav.classList.remove('show');
+    }
+
+    if (screenId !== 'screen-call-ad' && callInterval) {
+      clearInterval(callInterval);
+    }
+  }
+
+  function chooseLang(el, name) {
+    document.querySelectorAll('.lang-row').forEach(r => {
+      r.classList.remove('selected');
+      r.lastElementChild.textContent = '›';
+    });
+    el.classList.add('selected');
+    el.lastElementChild.textContent = '✔';
+    document.getElementById('langBtnText').textContent = `Continue with ${name} →`;
+  }
+
+  function toggleSubscribe(btnId) {
+    const btn = document.getElementById(btnId);
+    const isSub = btn.textContent.includes('Subscribed');
+    btn.textContent = isSub ? 'Subscribe' : 'Subscribed ✔';
+    btn.style.background = isSub ? '#dc2626' : '#334155';
+    notify(isSub ? 'Unsubscribed' : 'Subscribed to JAN MANCH!');
+  }
+
+  function togglePopupMenu(show) {
+    const menu = document.getElementById('popupMenu');
+    if (show) menu.classList.add('open');
+    else menu.classList.remove('open');
+  }
+
+  function menuAction(msg) {
+    togglePopupMenu(false);
+    notify(msg);
+  }
+
+  function playZiniFrames(type) {
+    const label = document.getElementById('ziniFrameLabel');
+    const emoji = document.getElementById('ziniEmoji');
+    const speech = document.getElementById('ziniSpeech');
+
+    // Frame 1
+    label.textContent = 'Frame 1 — Peeking';
+    emoji.textContent = '👀🧞‍♂️';
+    emoji.style.transform = 'scale(0.95)';
+    speech.textContent = type === 'like' ? 'ZINI is peeking over the Like button!' : 'ZINI is peeking over Subscribe!';
+
+    // Frame 2
+    setTimeout(() => {
+      label.textContent = 'Frame 2 — Wink & Thumbs Up';
+      emoji.textContent = '😉👍';
+      emoji.style.transform = 'scale(1.12)';
+      speech.textContent = 'Awesome! Keep going!';
+    }, 600);
+
+    // Frame 3
+    setTimeout(() => {
+      label.textContent = 'Frame 3 — Flying Celebration!';
+      emoji.textContent = '🧞‍♂️✨🎉❤️';
+      emoji.style.transform = 'scale(1.2) translateY(-6px)';
+      speech.textContent = type === 'like' ? 'Thank you for Liking!' : 'Welcome to JAN MANCH Family!';
+    }, 1250);
+  }
+
+  function askZini() {
+    const inp = document.getElementById('ziniInput');
+    const val = inp.value.trim();
+    if (!val) return;
+    document.getElementById('ziniSpeech').textContent = `ZINI Genie: "${val}" ke liye JAN MANCH par best videos aur live rooms taiyaar hain!`;
+    inp.value = '';
+    playZiniFrames('like');
+  }
+
+  function launchCallAd() {
+    openScreen('screen-call-ad');
+    let sec = 5;
+    const timerEl = document.getElementById('callTimer');
+    timerEl.textContent = '5..4';
+    if (callInterval) clearInterval(callInterval);
+    callInterval = setInterval(() => {
+      sec--;
+      if (sec <= 0) {
+        clearInterval(callInterval);
+        timerEl.textContent = 'Connected!';
+        notify('Live Video Call Connected!');
+      } else {
+        timerEl.textContent = `${sec}..${Math.max(0, sec - 1)}`;
+      }
+    }, 1000);
+  }
+
+  function notify(text) {
+    const t = document.getElementById('toastPill');
+    t.textContent = text;
+    t.style.display = 'block';
+    setTimeout(() => { t.style.display = 'none'; }, 2000);
+  }
+</script>
+</body>
+  </html>
+          
